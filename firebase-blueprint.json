@@ -1,0 +1,276 @@
+{
+  "entities": {
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "A pre-owned vehicle listing displayed in the Car Capital Kompally inventory.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "URL-safe unique document identifier."
+        },
+        "year": {
+          "type": "integer",
+          "description": "Model manufacturing year (1990-2030)."
+        },
+        "make": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Manufacturer name (e.g., Hyundai, Kia, Toyota)."
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Model name (e.g., Creta, Seltos, Innova Crysta)."
+        },
+        "variant": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Trim or variant label (e.g., SX, HTX, GX)."
+        },
+        "priceInr": {
+          "type": "number",
+          "description": "Indicative showroom price in INR (50000-50000000)."
+        },
+        "fuel": {
+          "type": "string",
+          "enum": ["Petrol", "Diesel", "CNG", "Electric"],
+          "description": "Primary fuel type."
+        },
+        "transmission": {
+          "type": "string",
+          "enum": ["Automatic", "Manual"],
+          "description": "Transmission type."
+        },
+        "bodyType": {
+          "type": "string",
+          "enum": ["SUV", "MPV", "Sedan", "Hatchback"],
+          "description": "Vehicle body category."
+        },
+        "kmDriven": {
+          "type": "number",
+          "description": "Odometer reading in kilometers (0-1000000)."
+        },
+        "ownership": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Ownership status (e.g., 1st Owner)."
+        },
+        "color": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Exterior paint color."
+        },
+        "registration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "RTO registration label (e.g., TS 07 (Telangana))."
+        },
+        "insurance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Insurance status summary."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Showroom location label."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Available", "Reserved", "Sold"],
+          "description": "Current listing availability."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the listing is prioritized in featured sort."
+        },
+        "isSampleListing": {
+          "type": "boolean",
+          "description": "Indicates starter sample inventory."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600,
+          "description": "Short buyer-facing vehicle overview."
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Up to 12 concise feature highlight strings."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 350000,
+          "description": "Primary cover photo (local preset path, HTTPS URL, or compressed JPEG/WebP/PNG data URL)."
+        },
+        "imageAlt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200,
+          "description": "SEO descriptive alt text for the primary vehicle photo."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the admin who created the document."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "id",
+        "year",
+        "make",
+        "model",
+        "variant",
+        "priceInr",
+        "fuel",
+        "transmission",
+        "bodyType",
+        "kmDriven",
+        "ownership",
+        "color",
+        "registration",
+        "insurance",
+        "location",
+        "status",
+        "featured",
+        "isSampleListing",
+        "summary",
+        "highlights",
+        "imageUrl",
+        "imageAlt",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VehicleImage": {
+      "title": "VehicleImage",
+      "description": "Individual photo belonging to a vehicle gallery subcollection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique image identifier."
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 350000,
+          "description": "Image source (local preset path, HTTPS URL, or compressed JPEG/WebP/PNG data URL)."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Short view label (e.g., Exterior Front, Interior Cabin)."
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "SEO descriptive alt text."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Display sort position (0-9)."
+        },
+        "isPrimary": {
+          "type": "boolean",
+          "description": "Whether this image matches the vehicle card cover photo."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the admin who uploaded or added the image."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        }
+      },
+      "required": [
+        "id",
+        "src",
+        "label",
+        "alt",
+        "order",
+        "isPrimary",
+        "createdBy",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized dealership administrator UID record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Verified email address of the admin."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Role designation."
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the admin who granted access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when access was granted."
+        }
+      },
+      "required": ["email", "role", "grantedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Publicly readable dealership inventory; only verified admins may create, update, or delete vehicles."
+    },
+    "/vehicles/{vehicleId}/images/{imageId}": {
+      "schema": { "$ref": "#/entities/VehicleImage" },
+      "description": "Publicly readable gallery photos for a vehicle; only verified admins may add, update, or delete images."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry restricting write and delete privileges to authorized accounts."
+    }
+  }
+}

@@ -1,0 +1,230 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 2
+        && id.size() <= 100
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email == 'chranreddy09@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // O(1) prefix validation for compressed image data URLs (safe from RE2 regex overhead on large strings)
+    function isSafeDataImageUrl(url) {
+      return url.size() <= 350000
+        && (
+          (url.size() >= 24 && url[0:23] == 'data:image/jpeg;base64,')
+          || (url.size() >= 24 && url[0:23] == 'data:image/webp;base64,')
+          || (url.size() >= 23 && url[0:22] == 'data:image/png;base64,')
+        );
+    }
+
+    function isValidImageUrl(url) {
+      return url is string
+        && (
+          url == ''
+          || (url.size() <= 500 && url.matches('^/src/assets/images/[a-zA-Z0-9_\\-]+\\.(jpg|jpeg|png|webp)$'))
+          || (url.size() <= 500 && url.matches('^https://[^\\s]+$'))
+          || isSafeDataImageUrl(url)
+        );
+    }
+
+    function isValidHighlights(highlights) {
+      return highlights is list
+        && highlights.size() <= 12
+        && (highlights.size() == 0 || (highlights[0] is string && highlights[0].size() <= 160));
+    }
+
+    function isValidVehicle(data) {
+      return data.keys().hasAll([
+          'id', 'year', 'make', 'model', 'variant', 'priceInr', 'fuel',
+          'transmission', 'bodyType', 'kmDriven', 'ownership', 'color',
+          'registration', 'insurance', 'location', 'status', 'featured',
+          'isSampleListing', 'summary', 'highlights', 'imageUrl', 'imageAlt',
+          'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'year', 'make', 'model', 'variant', 'priceInr', 'fuel',
+          'transmission', 'bodyType', 'kmDriven', 'ownership', 'color',
+          'registration', 'insurance', 'location', 'status', 'featured',
+          'isSampleListing', 'summary', 'highlights', 'imageUrl', 'imageAlt',
+          'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.year is int && data.year >= 1990 && data.year <= 2030
+        && data.make is string && data.make.size() >= 1 && data.make.size() <= 50
+        && data.model is string && data.model.size() >= 1 && data.model.size() <= 80
+        && data.variant is string && data.variant.size() <= 80
+        && (data.priceInr is int || data.priceInr is float)
+        && data.priceInr >= 50000 && data.priceInr <= 50000000
+        && data.fuel in ['Petrol', 'Diesel', 'CNG', 'Electric']
+        && data.transmission in ['Automatic', 'Manual']
+        && data.bodyType in ['SUV', 'MPV', 'Sedan', 'Hatchback']
+        && (data.kmDriven is int || data.kmDriven is float)
+        && data.kmDriven >= 0 && data.kmDriven <= 1000000
+        && data.ownership is string && data.ownership.size() >= 1 && data.ownership.size() <= 40
+        && data.color is string && data.color.size() >= 1 && data.color.size() <= 50
+        && data.registration is string && data.registration.size() >= 1 && data.registration.size() <= 50
+        && data.insurance is string && data.insurance.size() >= 1 && data.insurance.size() <= 80
+        && data.location is string && data.location.size() >= 1 && data.location.size() <= 80
+        && data.status in ['Available', 'Reserved', 'Sold']
+        && data.featured is bool
+        && data.isSampleListing is bool
+        && data.summary is string && data.summary.size() <= 600
+        && isValidHighlights(data.highlights)
+        && isValidImageUrl(data.imageUrl)
+        && data.imageAlt is string && data.imageAlt.size() <= 200
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVehicleImage(data) {
+      return data.keys().hasAll([
+          'id', 'src', 'label', 'alt', 'order', 'isPrimary', 'createdBy', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'src', 'label', 'alt', 'order', 'isPrimary', 'createdBy', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && isValidImageUrl(data.src) && data.src.size() >= 1
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 60
+        && data.alt is string && data.alt.size() >= 1 && data.alt.size() <= 200
+        && data.order is int && data.order >= 0 && data.order <= 9
+        && data.isPrimary is bool
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'grantedBy', 'createdAt'])
+        && data.keys().hasOnly(['email', 'role', 'grantedBy', 'createdAt'])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+        && data.role == 'admin'
+        && data.grantedBy is string && data.grantedBy.size() >= 1 && data.grantedBy.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    // Public dealership inventory — anyone can browse, only verified admins can mutate
+    match /vehicles/{vehicleId} {
+      allow get: if isValidId(vehicleId);
+      allow list: if resource.data.status in ['Available', 'Reserved', 'Sold'];
+
+      allow create: if isVerifiedUser()
+        && isValidId(vehicleId)
+        && isValidVehicle(incoming())
+        && incoming().id == vehicleId
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow update: if isVerifiedUser()
+        && isValidId(vehicleId)
+        && isValidVehicle(incoming())
+        && incoming().id == existing().id
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'year', 'make', 'model', 'variant', 'priceInr', 'fuel',
+          'transmission', 'bodyType', 'kmDriven', 'ownership', 'color',
+          'registration', 'insurance', 'location', 'status', 'featured',
+          'isSampleListing', 'summary', 'highlights', 'imageUrl', 'imageAlt',
+          'updatedAt'
+        ])
+        && isAdmin();
+
+      allow delete: if isVerifiedUser()
+        && isValidId(vehicleId)
+        && isAdmin();
+
+      // Vehicle gallery photos subcollection (Master Gate checks parent vehicle exists)
+      match /images/{imageId} {
+        allow get: if isValidId(vehicleId) && isValidId(imageId);
+        allow list: if isValidId(vehicleId) && resource.data.order >= 0 && resource.data.order <= 9;
+
+        allow create: if isVerifiedUser()
+          && isValidId(vehicleId)
+          && isValidId(imageId)
+          && isValidVehicleImage(incoming())
+          && incoming().id == imageId
+          && incoming().createdBy == request.auth.uid
+          && incoming().createdAt == request.time
+          && existsAfter(/databases/$(database)/documents/vehicles/$(vehicleId))
+          && isAdmin();
+
+        allow update: if isVerifiedUser()
+          && isValidId(vehicleId)
+          && isValidId(imageId)
+          && isValidVehicleImage(incoming())
+          && incoming().id == existing().id
+          && incoming().createdBy == existing().createdBy
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'alt', 'order', 'isPrimary'])
+          && exists(/databases/$(database)/documents/vehicles/$(vehicleId))
+          && isAdmin();
+
+        allow delete: if isVerifiedUser()
+          && isValidId(vehicleId)
+          && isValidId(imageId)
+          && isAdmin();
+      }
+    }
+
+    // Admin role registry — strictly locked to existing admins (and self get to check status)
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser()
+        && isValidId(adminUid)
+        && (request.auth.uid == adminUid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && resource.data.role == 'admin'
+        && isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(adminUid)
+        && isValidAdminUser(incoming())
+        && incoming().grantedBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && isAdmin();
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser()
+        && isValidId(adminUid)
+        && isAdmin();
+    }
+  }
+}

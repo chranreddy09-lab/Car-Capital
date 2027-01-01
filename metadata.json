@@ -1,0 +1,6 @@
+{
+  "name": "Car Capital Kompally",
+  "description": "Quality pre-owned cars in Kompally, Hyderabad. Multi-point inspected vehicles, transparent pricing, financing support, and RC transfer assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
