@@ -42,6 +42,7 @@ export interface GalleryItem {
   alt: string;
   title: string;
   caption: string;
+  objectFit?: 'cover' | 'contain';
 }
 
 export interface WhyUsItem {

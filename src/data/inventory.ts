@@ -10,16 +10,16 @@ export const BUSINESS_INFO = {
   whatsappNumber: '919849947090',
   defaultWhatsappMessage:
     "Hi Car Capital, I'm interested in a car from your inventory.",
-  googleMapsUrl: 'https://maps.app.goo.gl/ArGrskX1mLBU6sno6',
+  googleMapsUrl: 'https://maps.app.goo.gl/ouxPajxjXsT5MsnJ7',
   googleMapsEmbedUrl:
-    'https://maps.google.com/maps?q=Kompally,+Kaziguda,+Hyderabad,+Telangana+500100&t=&z=14&ie=UTF8&iwloc=&output=embed',
+    'https://maps.google.com/maps?q=17.5448006,78.4754759&hl=en&z=17&output=embed',
   serviceAreas: ['Kompally', 'Kaziguda', 'Alwal', 'Secunderabad', 'Hyderabad'],
   hoursPlaceholder: 'Mon – Sun · Call ahead to confirm showroom hours',
 } as const;
 
 export const HERO_MEDIA = {
-  src: '/src/assets/images/hero_showroom_1798808987099.jpg',
-  alt: 'Car Capital modern pre-owned vehicle showroom in Kompally, Hyderabad with warm amber lighting',
+  src: '/assets/aistudio/image_8c0550ca.png',
+  alt: 'Car Capital showroom exterior in Kompally, Hyderabad featuring the CC logo, warm amber lighting, and glass display bays at sunset',
 };
 
 /**
@@ -218,45 +218,46 @@ export const WHY_CHOOSE_US: WhyUsItem[] = [
 
 export const SHOWROOM_GALLERY: GalleryItem[] = [
   {
-    id: 'gallery-showroom-floor',
-    src: '/src/assets/images/hero_showroom_1798808987099.jpg',
-    alt: 'Main indoor showroom floor at Car Capital in Kompally',
-    title: 'Main Showroom Floor',
-    caption: 'Calm, well-lit inspection environment for browsing vehicles comfortably at any hour.',
+    id: 'gallery-showroom-exterior',
+    src: '/assets/aistudio/image_8c0550ca.png',
+    alt: 'Car Capital showroom exterior at sunset in Kompally with CC logo and glowing glass bays',
+    title: 'Car Capital Showroom Front',
+    caption: 'Architectural dusk view of our Kompally showroom featuring the CC facade and illuminated glass display bays.',
   },
   {
-    id: 'gallery-delivery-bay',
-    src: '/src/assets/images/gallery_delivery_bay_1798808989119.jpg',
-    alt: 'Dedicated handover delivery bay for customer pickups',
-    title: 'Dedicated Delivery Bay',
-    caption: 'Clean detailing and handover prep before every customer drives home.',
+    id: 'gallery-indoor-floor',
+    src: '/assets/aistudio/image_154fc63d.png',
+    alt: 'Toyota Fortuner and Innova MPVs parked inside the bright Car Capital showroom floor',
+    title: 'Indoor SUV Display',
+    caption: 'Pre-owned SUVs and MPVs staged inside our bright, clean indoor display floor in Kompally.',
   },
   {
-    id: 'gallery-creta',
-    src: '/src/assets/images/car_creta_sx_1798808985505.jpg',
-    alt: 'Compact grey SUV positioned under softbox studio lighting',
-    title: 'Studio Inspection Light',
-    caption: 'Overhead diffused lighting makes paint and panel condition easy to inspect up close.',
+    id: 'gallery-daytime-entrance',
+    src: '/assets/aistudio/image_a4f4a246.png',
+    alt: 'Daytime view of the Car Capital Kompally showroom entrance, glass bay, and customer parking yard',
+    title: 'Showroom Entrance & Yard',
+    caption: 'Convenient drive-in entrance off Doolapally Road for easy vehicle inspections and test drives.',
   },
   {
-    id: 'gallery-seltos',
-    src: '/src/assets/images/car_seltos_htx_1798808987678.jpg',
-    alt: 'Pearl white mid-size SUV on dark polished concrete showroom floor',
-    title: 'SUV Showcase',
-    caption: 'Hand-picked compact and mid-size SUVs popular across North Hyderabad.',
+    id: 'gallery-brand-facade',
+    src: '/assets/aistudio/image_efd6dde0.png',
+    alt: 'Close-up of Car Capital ribbed facade signage with pre-owned Hyundai SUVs inside the glass display',
+    title: 'Buy With Ease, Sell With Peace',
+    caption: 'Our signature Kompally storefront with curated SUVs visible through the full-height glass bay.',
   },
   {
-    id: 'gallery-innova',
-    src: '/src/assets/images/car_innova_crysta_1798808988781.jpg',
-    alt: 'Dark graphite grey family MPV ready for showroom viewing',
-    title: 'Family MPV Lineup',
-    caption: 'Spacious seven-seater options maintained for dependable long-distance travel.',
+    id: 'gallery-drive-through-bay',
+    src: '/assets/aistudio/image_70fbca75.png',
+    alt: 'Covered drive-through bay and side parking yard lined with pre-owned cars at Car Capital Kompally',
+    title: 'Drive-Through Bay & Yard',
+    caption: 'Spacious rear yard and covered bay holding pre-owned SUVs, sedans, and hatchbacks ready for test drives.',
   },
   {
-    id: 'gallery-interior',
-    src: '/src/assets/images/car_interior_cabin_1798808988371.jpg',
-    alt: 'Freshly detailed leather interior cabin and cockpit',
-    title: 'Cabin Detailing Standard',
-    caption: 'Every listed car is deep-cleaned inside and out prior to buyer inspection.',
+    id: 'gallery-panoramic-storefront',
+    src: '/assets/aistudio/image_265b3d24.png',
+    alt: 'Wide panoramic view of the Car Capital Kompally showroom glass display lined with pre-owned SUVs and sedans',
+    title: 'Full Showroom Glass Display',
+    caption: 'Panoramic front view of our Kompally showroom featuring the curated glass bay and outdoor lineup.',
+    objectFit: 'contain',
   },
 ];

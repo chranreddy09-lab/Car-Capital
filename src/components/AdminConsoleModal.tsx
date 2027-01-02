@@ -4,6 +4,8 @@ import {
   CheckCircle2,
   Copy,
   Database,
+  KeyRound,
+  Lock,
   LogOut,
   Pencil,
   Plus,
@@ -21,6 +23,7 @@ import type {
   VehicleStatus,
 } from '../types/dealer';
 import { useAuth } from '../contexts/AuthContext';
+import { useAdminGate } from '../contexts/AdminGateContext';
 import {
   BOOTSTRAPPED_ADMIN_EMAIL,
   createEmptyDraft,
@@ -30,8 +33,10 @@ import {
   type AdminVehicleDraft,
   type AdminVehicleErrors,
 } from '../utils/admin';
+import { validateAdminSetupForm } from '../utils/adminAuth';
 import { fetchVehicleGallery } from '../hooks/useInventory';
 import { formatInr, formatKm, getVehicleTitle } from '../utils/inventory';
+import { AdminCredentialsPanel } from './AdminCredentialsPanel';
 import { AdminImageManager } from './AdminImageManager';
 import { AdminTeamPanel } from './AdminTeamPanel';
 import { SafeImage } from './SafeImage';
@@ -75,8 +80,13 @@ export function AdminConsoleModal({
     signOutAdmin,
     clearAuthError,
   } = useAuth();
+  const gate = useAdminGate();
 
-  const [tab, setTab] = useState<'list' | 'form' | 'team'>('list');
+  const [tab, setTab] = useState<'list' | 'form' | 'team' | 'security'>('list');
+  const [gateUsername, setGateUsername] = useState('');
+  const [gatePassword, setGatePassword] = useState('');
+  const [gateConfirmPassword, setGateConfirmPassword] = useState('');
+  const [gateLocalError, setGateLocalError] = useState<string | null>(null);
   const [authMethod, setAuthMethod] = useState<'google' | 'email'>('google');
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
@@ -253,6 +263,36 @@ export function AdminConsoleModal({
     }
   }
 
+  async function handleGateSetupSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setGateLocalError(null);
+    gate.clearGateError();
+    const validationErr = validateAdminSetupForm(gateUsername, gatePassword, gateConfirmPassword);
+    if (validationErr) {
+      setGateLocalError(validationErr);
+      return;
+    }
+    const ok = await gate.setupAdmin(gateUsername, gatePassword);
+    if (ok) {
+      setGatePassword('');
+      setGateConfirmPassword('');
+    }
+  }
+
+  async function handleGateLoginSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setGateLocalError(null);
+    gate.clearGateError();
+    if (!gateUsername.trim() || !gatePassword) {
+      setGateLocalError('Please enter both username and password.');
+      return;
+    }
+    const ok = await gate.loginAdmin(gateUsername, gatePassword);
+    if (ok) {
+      setGatePassword('');
+    }
+  }
+
   async function handleCopyUid(uid: string) {
     try {
       await navigator.clipboard.writeText(uid);
@@ -287,14 +327,14 @@ export function AdminConsoleModal({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {user ? (
+            {gate.status === 'unlocked' ? (
               <button
                 type="button"
-                onClick={signOutAdmin}
+                onClick={gate.logoutAdmin}
                 className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-xs font-semibold text-[#D4D4D8] hover:border-[#3F3F4A] hover:text-[#F4F4F6]"
               >
-                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">Sign Out</span>
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">Lock Admin</span>
               </button>
             ) : null}
 
@@ -311,188 +351,171 @@ export function AdminConsoleModal({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-6">
-          {!authReady || adminCheckLoading ? (
+          {gate.status === 'loading' ? (
             <div className="py-16 text-center text-sm text-[#A1A1AA]">
-              Checking admin session...
+              Checking admin lock status...
             </div>
-          ) : !user ? (
-            /* Signed-out Gate */
+          ) : gate.status === 'unconfigured' ? (
+            /* First-Run One-Time Setup Gate */
+            <div className="mx-auto max-w-md py-6 sm:py-8">
+              <div className="text-center">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#272730] bg-[#0F0F12] text-[#E5A93C]">
+                  <KeyRound className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 font-display text-2xl font-bold text-[#F4F4F6]">
+                  Set Up Admin Login
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+                  Choose the username and password that will unlock the Admin Console. Once saved,
+                  only this username and password can open it.
+                </p>
+              </div>
+
+              {gateLocalError || gate.gateError ? (
+                <p className="mt-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs leading-relaxed text-rose-300">
+                  {gateLocalError || gate.gateError}
+                </p>
+              ) : null}
+
+              <form onSubmit={handleGateSetupSubmit} noValidate className="mt-5 space-y-3.5">
+                <div>
+                  <label
+                    htmlFor="admin-setup-username"
+                    className="mb-1 block text-xs font-medium text-[#D4D4D8]"
+                  >
+                    Username *
+                  </label>
+                  <input
+                    id="admin-setup-username"
+                    type="text"
+                    autoComplete="username"
+                    placeholder="Choose your admin username"
+                    value={gateUsername}
+                    onChange={(e) => setGateUsername(e.target.value)}
+                    className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="admin-setup-password"
+                    className="mb-1 block text-xs font-medium text-[#D4D4D8]"
+                  >
+                    Password *
+                  </label>
+                  <input
+                    id="admin-setup-password"
+                    type="password"
+                    autoComplete="new-password"
+                    placeholder="At least 6 characters"
+                    value={gatePassword}
+                    onChange={(e) => setGatePassword(e.target.value)}
+                    className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="admin-setup-confirm"
+                    className="mb-1 block text-xs font-medium text-[#D4D4D8]"
+                  >
+                    Confirm Password *
+                  </label>
+                  <input
+                    id="admin-setup-confirm"
+                    type="password"
+                    autoComplete="new-password"
+                    placeholder="Re-enter your password"
+                    value={gateConfirmPassword}
+                    onChange={(e) => setGateConfirmPassword(e.target.value)}
+                    className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={gate.submitting}
+                  className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[#E5A93C] px-6 text-sm font-semibold text-[#0F0F12] transition-colors hover:bg-[#F0B94D] disabled:opacity-60"
+                >
+                  {gate.submitting ? 'Saving...' : 'Save & Open Admin Console'}
+                </button>
+
+                <p className="text-[11px] leading-relaxed text-[#71717A]">
+                  Your password is hashed securely on the server—never stored inside the website
+                  code. Before sharing publicly, you can also pin{' '}
+                  <code className="font-mono text-[#A1A1AA]">ADMIN_USERNAME</code> and{' '}
+                  <code className="font-mono text-[#A1A1AA]">ADMIN_PASSWORD</code> in{' '}
+                  <strong className="text-[#A1A1AA]">Settings → Secrets</strong>.
+                </p>
+              </form>
+            </div>
+          ) : gate.status === 'locked' ? (
+            /* Username & Password Login Gate */
             <div className="mx-auto max-w-md py-6 sm:py-8">
               <div className="text-center">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#272730] bg-[#0F0F12] text-[#E5A93C]">
                   <ShieldCheck className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-bold text-[#F4F4F6]">
-                  Admin Sign-In Required
+                  Admin Login
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-                  Sign in to add car cards, upload up to 6 images, edit vehicle details, and
-                  delete sold listings securely in your live database.
+                  Enter your admin username and password to manage Car Capital inventory, images,
+                  and listings.
                 </p>
               </div>
 
-              {/* Method Switcher */}
-              <div
-                className="mt-6 grid grid-cols-2 gap-1.5 rounded-lg border border-[#272730] bg-[#0F0F12] p-1"
-                role="tablist"
-                aria-label="Admin sign-in method"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={authMethod === 'google'}
-                  onClick={() => {
-                    setAuthMethod('google');
-                    clearAuthError();
-                  }}
-                  className={`h-9 rounded-md text-xs font-semibold transition-colors ${
-                    authMethod === 'google'
-                      ? 'bg-[#E5A93C] text-[#0F0F12]'
-                      : 'text-[#A1A1AA] hover:text-[#F4F4F6]'
-                  }`}
-                >
-                  Google Account
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={authMethod === 'email'}
-                  onClick={() => {
-                    setAuthMethod('email');
-                    clearAuthError();
-                  }}
-                  className={`h-9 rounded-md text-xs font-semibold transition-colors ${
-                    authMethod === 'email'
-                      ? 'bg-[#E5A93C] text-[#0F0F12]'
-                      : 'text-[#A1A1AA] hover:text-[#F4F4F6]'
-                  }`}
-                >
-                  Email &amp; Password
-                </button>
-              </div>
-
-              {authError ? (
+              {gateLocalError || gate.gateError ? (
                 <p className="mt-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs leading-relaxed text-rose-300">
-                  {authError}
+                  {gateLocalError || gate.gateError}
                 </p>
               ) : null}
 
-              {authMethod === 'google' ? (
-                <div className="mt-5 text-center">
-                  <button
-                    type="button"
-                    onClick={signInWithGoogle}
-                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#E5A93C] px-6 text-sm font-semibold text-[#0F0F12] transition-colors hover:bg-[#F0B94D]"
+              <form onSubmit={handleGateLoginSubmit} noValidate className="mt-5 space-y-3.5">
+                <div>
+                  <label
+                    htmlFor="admin-gate-username"
+                    className="mb-1 block text-xs font-medium text-[#D4D4D8]"
                   >
-                    <span>Sign in with Google</span>
-                  </button>
-                  <p className="mt-3 text-xs text-[#71717A]">
-                    Authorized owner account:{' '}
-                    <span className="text-[#A1A1AA]">{BOOTSTRAPPED_ADMIN_EMAIL}</span>
-                  </p>
+                    Username
+                  </label>
+                  <input
+                    id="admin-gate-username"
+                    type="text"
+                    autoComplete="username"
+                    placeholder="Enter username"
+                    value={gateUsername}
+                    onChange={(e) => setGateUsername(e.target.value)}
+                    className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                  />
                 </div>
-              ) : (
-                <form onSubmit={handleEmailSignInSubmit} noValidate className="mt-5 space-y-3.5">
-                  <div>
-                    <label
-                      htmlFor="admin-login-email"
-                      className="mb-1 block text-xs font-medium text-[#D4D4D8]"
-                    >
-                      Admin Email Address
-                    </label>
-                    <input
-                      id="admin-login-email"
-                      type="email"
-                      autoComplete="username"
-                      placeholder="name@yourdomain.com"
-                      value={emailInput}
-                      onChange={(e) => setEmailInput(e.target.value)}
-                      className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
-                    />
-                  </div>
 
-                  <div>
-                    <label
-                      htmlFor="admin-login-password"
-                      className="mb-1 block text-xs font-medium text-[#D4D4D8]"
-                    >
-                      Password
-                    </label>
-                    <input
-                      id="admin-login-password"
-                      type="password"
-                      autoComplete="current-password"
-                      placeholder="Enter your password"
-                      value={passwordInput}
-                      onChange={(e) => setPasswordInput(e.target.value)}
-                      className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={signingInEmail}
-                    className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[#E5A93C] px-6 text-sm font-semibold text-[#0F0F12] transition-colors hover:bg-[#F0B94D] disabled:opacity-60"
+                <div>
+                  <label
+                    htmlFor="admin-gate-password"
+                    className="mb-1 block text-xs font-medium text-[#D4D4D8]"
                   >
-                    {signingInEmail ? 'Signing in...' : 'Sign In'}
-                  </button>
-
-                  <p className="text-[11px] leading-relaxed text-[#71717A]">
-                    For security, passwords are never hardcoded inside the website. To use an
-                    email/password staff login, enable Email/Password in Firebase Authentication
-                    using a valid email address, verify the email, and authorize that user&apos;s UID
-                    in the Admins tab.
-                  </p>
-                </form>
-              )}
-            </div>
-          ) : !isAdmin ? (
-            /* Non-admin Signed-in Guard */
-            <div className="mx-auto max-w-md py-10 text-center">
-              <h3 className="font-display text-xl font-bold text-[#F4F4F6]">
-                Access Restricted
-              </h3>
-              <p className="mt-2.5 text-sm text-[#A1A1AA]">
-                Signed in as <span className="font-medium text-[#F4F4F6]">{user.email}</span>
-                {user.emailVerified
-                  ? ', which does not have admin permission yet.'
-                  : '. Please verify your email address first before admin access can be enabled.'}
-              </p>
-
-              <div className="mt-5 rounded-lg border border-[#272730] bg-[#0F0F12] p-3.5 text-left">
-                <p className="text-[11px] font-medium text-[#A1A1AA]">Your Firebase User ID (UID)</p>
-                <div className="mt-1.5 flex items-center justify-between gap-2">
-                  <code className="truncate font-mono text-xs text-[#F4F4F6]">{user.uid}</code>
-                  <button
-                    type="button"
-                    onClick={() => handleCopyUid(user.uid)}
-                    className="inline-flex h-8 shrink-0 items-center gap-1 rounded border border-[#272730] bg-[#18181D] px-2.5 text-xs font-medium text-[#D4D4D8] hover:border-[#E5A93C] hover:text-[#E5A93C]"
-                  >
-                    {copiedUid ? (
-                      <>
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
+                    Password
+                  </label>
+                  <input
+                    id="admin-gate-password"
+                    type="password"
+                    autoComplete="current-password"
+                    placeholder="Enter password"
+                    value={gatePassword}
+                    onChange={(e) => setGatePassword(e.target.value)}
+                    className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                  />
                 </div>
-                <p className="mt-2 text-[11px] text-[#71717A]">
-                  Send this UID to {BOOTSTRAPPED_ADMIN_EMAIL} to add you inside the Admins tab.
-                </p>
-              </div>
 
-              <button
-                type="button"
-                onClick={signOutAdmin}
-                className="mt-6 inline-flex h-11 items-center justify-center rounded-lg border border-[#272730] bg-[#0F0F12] px-5 text-sm font-semibold text-[#F4F4F6] hover:border-[#3F3F4A]"
-              >
-                Switch Account
-              </button>
+                <button
+                  type="submit"
+                  disabled={gate.submitting}
+                  className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[#E5A93C] px-6 text-sm font-semibold text-[#0F0F12] transition-colors hover:bg-[#F0B94D] disabled:opacity-60"
+                >
+                  {gate.submitting ? 'Verifying...' : 'Unlock Admin Console'}
+                </button>
+              </form>
             </div>
           ) : (
             /* Authenticated Admin Workspace */
@@ -553,6 +576,22 @@ export function AdminConsoleModal({
                   </button>
                   <button
                     type="button"
+                    onClick={() => {
+                      setFeedback(null);
+                      setTab('security');
+                    }}
+                    aria-pressed={tab === 'security'}
+                    className={`inline-flex h-10 items-center gap-1.5 rounded-lg px-3.5 text-sm font-semibold transition-colors ${
+                      tab === 'security'
+                        ? 'bg-[#202027] text-[#F4F4F6] border border-[#3F3F4A]'
+                        : 'text-[#A1A1AA] border border-[#272730] hover:text-[#F4F4F6]'
+                    }`}
+                  >
+                    <KeyRound className="h-4 w-4" aria-hidden="true" />
+                    <span>Security</span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={openNewForm}
                     className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#E5A93C] px-4 text-sm font-semibold text-[#0F0F12] transition-colors hover:bg-[#F0B94D]"
                   >
@@ -578,7 +617,163 @@ export function AdminConsoleModal({
                 </div>
               ) : null}
 
-              {tab === 'team' ? (
+              {tab === 'security' ? (
+                <AdminCredentialsPanel />
+              ) : !authReady || adminCheckLoading ? (
+                <div className="py-12 text-center text-sm text-[#A1A1AA]">
+                  Checking cloud database connection...
+                </div>
+              ) : !user || !isAdmin ? (
+                <div className="rounded-xl border border-[#272730] bg-[#0F0F12] p-6">
+                  <div className="mx-auto max-w-md">
+                    <div className="text-center">
+                      <Database className="mx-auto h-6 w-6 text-[#E5A93C]" aria-hidden="true" />
+                      <h3 className="mt-3 font-display text-lg font-semibold text-[#F4F4F6]">
+                        Connect Cloud Database to Save Changes
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">
+                        Admin Console unlocked for{' '}
+                        <span className="font-medium text-[#F4F4F6]">{gate.activeUsername}</span>.
+                        To add, edit, or delete vehicles in the live Firestore database, verify your
+                        database permission below.
+                      </p>
+                    </div>
+
+                    {user && !isAdmin ? (
+                      <div className="mt-5 space-y-4">
+                        <div className="rounded-lg border border-[#272730] bg-[#18181D] p-3.5 text-left">
+                          <p className="text-xs text-[#A1A1AA]">
+                            Connected account:{' '}
+                            <span className="font-medium text-[#F4F4F6]">{user.email}</span>
+                          </p>
+                          <p className="mt-1.5 text-[11px] text-[#71717A]">
+                            {user.emailVerified
+                              ? 'This account is not yet authorized to edit the cloud database.'
+                              : 'Verify this email address first before enabling database writes.'}
+                          </p>
+                          <div className="mt-3 flex items-center justify-between gap-2">
+                            <code className="truncate font-mono text-xs text-[#F4F4F6]">
+                              {user.uid}
+                            </code>
+                            <button
+                              type="button"
+                              onClick={() => handleCopyUid(user.uid)}
+                              className="inline-flex h-8 shrink-0 items-center gap-1 rounded border border-[#272730] bg-[#0F0F12] px-2.5 text-xs font-medium text-[#D4D4D8] hover:border-[#E5A93C] hover:text-[#E5A93C]"
+                            >
+                              {copiedUid ? (
+                                <>
+                                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                  <span>Copied</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                                  <span>Copy UID</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={signOutAdmin}
+                          className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-[#272730] bg-[#18181D] px-4 text-xs font-semibold text-[#F4F4F6] hover:border-[#3F3F4A]"
+                        >
+                          <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Switch Cloud Account</span>
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="mt-5">
+                        <div
+                          className="grid grid-cols-2 gap-1.5 rounded-lg border border-[#272730] bg-[#18181D] p-1"
+                          role="tablist"
+                          aria-label="Cloud database sign-in method"
+                        >
+                          <button
+                            type="button"
+                            role="tab"
+                            aria-selected={authMethod === 'google'}
+                            onClick={() => {
+                              setAuthMethod('google');
+                              clearAuthError();
+                            }}
+                            className={`h-8 rounded-md text-xs font-semibold transition-colors ${
+                              authMethod === 'google'
+                                ? 'bg-[#E5A93C] text-[#0F0F12]'
+                                : 'text-[#A1A1AA] hover:text-[#F4F4F6]'
+                            }`}
+                          >
+                            Google Account
+                          </button>
+                          <button
+                            type="button"
+                            role="tab"
+                            aria-selected={authMethod === 'email'}
+                            onClick={() => {
+                              setAuthMethod('email');
+                              clearAuthError();
+                            }}
+                            className={`h-8 rounded-md text-xs font-semibold transition-colors ${
+                              authMethod === 'email'
+                                ? 'bg-[#E5A93C] text-[#0F0F12]'
+                                : 'text-[#A1A1AA] hover:text-[#F4F4F6]'
+                            }`}
+                          >
+                            Email &amp; Password
+                          </button>
+                        </div>
+
+                        {authError ? (
+                          <p className="mt-3 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+                            {authError}
+                          </p>
+                        ) : null}
+
+                        {authMethod === 'google' ? (
+                          <button
+                            type="button"
+                            onClick={signInWithGoogle}
+                            className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-lg bg-[#E5A93C] px-5 text-sm font-semibold text-[#0F0F12] hover:bg-[#F0B94D]"
+                          >
+                            Connect with Google
+                          </button>
+                        ) : (
+                          <form onSubmit={handleEmailSignInSubmit} noValidate className="mt-4 space-y-3">
+                            <input
+                              type="email"
+                              autoComplete="username"
+                              placeholder="Authorized email address"
+                              value={emailInput}
+                              onChange={(e) => setEmailInput(e.target.value)}
+                              className="h-10 w-full rounded-lg border border-[#272730] bg-[#18181D] px-3 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none"
+                            />
+                            <input
+                              type="password"
+                              autoComplete="current-password"
+                              placeholder="Database account password"
+                              value={passwordInput}
+                              onChange={(e) => setPasswordInput(e.target.value)}
+                              className="h-10 w-full rounded-lg border border-[#272730] bg-[#18181D] px-3 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none"
+                            />
+                            <button
+                              type="submit"
+                              disabled={signingInEmail}
+                              className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#E5A93C] px-5 text-sm font-semibold text-[#0F0F12] hover:bg-[#F0B94D] disabled:opacity-60"
+                            >
+                              {signingInEmail ? 'Connecting...' : 'Connect Database'}
+                            </button>
+                          </form>
+                        )}
+                        <p className="mt-3 text-center text-[11px] text-[#71717A]">
+                          Cloud writes require owner authorization ({BOOTSTRAPPED_ADMIN_EMAIL} or an
+                          admin listed in the Admins tab).
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ) : tab === 'team' ? (
                 <AdminTeamPanel />
               ) : tab === 'list' ? (
                 <div className="space-y-4">

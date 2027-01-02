@@ -50,8 +50,8 @@ export function GallerySection() {
             </h2>
           </div>
           <p className="max-w-md text-sm text-[#A1A1AA]">
-            Click any photograph to view full size. Replace with your own delivery-day photos
-            anytime inside the gallery data file.
+            Click any photograph to view full size. Visit our Kompally showroom to inspect these
+            vehicles in person.
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export function GallerySection() {
                   src={item.src}
                   alt={item.alt}
                   fallbackLabel={item.title}
-                  className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  className={`h-full w-full ${item.objectFit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-300 ease-out group-hover:scale-[1.03]`}
                 />
               </div>
               <div className="p-4">
@@ -111,7 +111,7 @@ export function GallerySection() {
                 src={activeItem.src}
                 alt={activeItem.alt}
                 fallbackLabel={activeItem.title}
-                className="h-full w-full object-cover"
+                className={`h-full w-full ${activeItem.objectFit === 'contain' ? 'object-contain' : 'object-cover'}`}
               />
               <button
                 type="button"

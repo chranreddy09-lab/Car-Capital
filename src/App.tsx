@@ -3,6 +3,7 @@ import type { Vehicle } from './types/dealer';
 import { getVehicleTitle } from './utils/inventory';
 import { buildInventoryJsonLd } from './utils/seo';
 import { AuthProvider } from './contexts/AuthContext';
+import { AdminGateProvider } from './contexts/AdminGateContext';
 import { useInventory } from './hooks/useInventory';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Header } from './components/Header';
@@ -132,7 +133,9 @@ export default function App() {
   return (
     <ErrorBoundary>
       <AuthProvider>
-        <CarCapitalApp />
+        <AdminGateProvider>
+          <CarCapitalApp />
+        </AdminGateProvider>
       </AuthProvider>
     </ErrorBoundary>
   );
