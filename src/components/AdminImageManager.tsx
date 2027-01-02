@@ -180,13 +180,13 @@ export function AdminImageManager({
   const displayError = localError || error;
 
   return (
-    <div className="space-y-4 rounded-xl border border-[#272730] bg-[#0F0F12]/70 p-4 sm:p-5">
+    <div className="space-y-4 rounded-xl border border-[#E4E4E7] bg-[#F8F8FA] p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h4 className="font-display text-sm font-semibold text-[#F4F4F6]">
+          <h4 className="font-display text-sm font-semibold text-[#111114]">
             Vehicle Photos & Gallery
           </h4>
-          <p className="mt-0.5 text-xs text-[#A1A1AA] tabular-nums">
+          <p className="mt-0.5 text-xs text-[#52525B] tabular-nums">
             {images.length} / {MAX_VEHICLE_IMAGES} photos attached · First or starred photo is the cover card image.
           </p>
         </div>
@@ -205,7 +205,7 @@ export function AdminImageManager({
             type="button"
             disabled={uploading || remainingSlots <= 0}
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#E5A93C] px-3.5 text-xs font-semibold text-[#0F0F12] transition-colors hover:bg-[#F0B94D] disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#EA580C] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#C2410C] disabled:opacity-50"
           >
             {uploading ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -224,7 +224,7 @@ export function AdminImageManager({
             Add photo by HTTPS URL
           </label>
           <Link2
-            className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#71717A]"
+            className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#63636B]"
             aria-hidden="true"
           />
           <input
@@ -239,14 +239,14 @@ export function AdminImageManager({
                 handleAddUrl();
               }
             }}
-            className="h-9 w-full rounded-lg border border-[#272730] bg-[#18181D] pl-8 pr-3 text-xs text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none"
+            className="h-9 w-full rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] pl-8 pr-3 text-xs text-[#111114] placeholder:text-[#63636B] focus:border-[#EA580C] focus:outline-none"
           />
         </div>
         <button
           type="button"
           disabled={remainingSlots <= 0}
           onClick={handleAddUrl}
-          className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-lg border border-[#272730] bg-[#18181D] px-3.5 text-xs font-medium text-[#D4D4D8] hover:border-[#3F3F4A] hover:text-[#F4F4F6] disabled:opacity-50"
+          className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-3.5 text-xs font-medium text-[#27272A] hover:border-[#D4D4D8] hover:text-[#111114] disabled:opacity-50"
         >
           <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Add URL</span>
@@ -255,7 +255,7 @@ export function AdminImageManager({
 
       {/* Quick Showroom Presets */}
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 text-[11px] font-medium text-[#71717A]">Quick presets:</span>
+        <span className="mr-1 text-[11px] font-medium text-[#63636B]">Quick presets:</span>
         {VEHICLE_IMAGE_PRESETS.map((preset) => {
           const isAttached = images.some((item) => item.src === preset.src);
           return (
@@ -266,8 +266,8 @@ export function AdminImageManager({
               onClick={() => handleAddPreset(preset.src, preset.label)}
               className={`rounded-md border px-2 py-1 text-[11px] transition-colors ${
                 isAttached
-                  ? 'border-[#E5A93C]/40 bg-[#E5A93C]/10 text-[#E5A93C] opacity-80'
-                  : 'border-[#272730] bg-[#18181D] text-[#A1A1AA] hover:border-[#3F3F4A] hover:text-[#F4F4F6] disabled:opacity-40'
+                  ? 'border-[#FDBA74] bg-[#FFF7ED] text-[#C2410C] opacity-80'
+                  : 'border-[#E4E4E7] bg-[#F8F8FA] text-[#52525B] hover:border-[#D4D4D8] hover:text-[#111114] disabled:opacity-40'
               }`}
             >
               {isAttached ? `✓ ${preset.label}` : `+ ${preset.label}`}
@@ -277,24 +277,24 @@ export function AdminImageManager({
       </div>
 
       {uploadNotice ? (
-        <p className="text-xs text-[#E5A93C]">{uploadNotice}</p>
+        <p className="text-xs text-[#C2410C]">{uploadNotice}</p>
       ) : null}
 
       {displayError ? (
-        <p className="rounded-md border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+        <p className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
           {displayError}
         </p>
       ) : null}
 
       {/* Photo Grid */}
       {loadingExisting ? (
-        <p className="py-2 text-xs text-[#A1A1AA]">Loading full vehicle gallery...</p>
+        <p className="py-2 text-xs text-[#52525B]">Loading full vehicle gallery...</p>
       ) : null}
 
       {images.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-[#3F3F4A] bg-[#18181D]/50 px-4 py-8 text-center">
-          <p className="text-xs font-medium text-[#D4D4D8]">No photos attached yet</p>
-          <p className="mt-1 text-xs text-[#71717A]">
+        <div className="rounded-lg border border-dashed border-[#D4D4D8] bg-[#F8F8FA]/50 px-4 py-8 text-center">
+          <p className="text-xs font-medium text-[#27272A]">No photos attached yet</p>
+          <p className="mt-1 text-xs text-[#63636B]">
             Upload JPG, PNG, or WebP photos from your phone or computer (auto-compressed for fast loading).
           </p>
         </div>
@@ -309,11 +309,11 @@ export function AdminImageManager({
           {images.map((img, index) => (
             <div
               key={img.id}
-              className={`flex flex-col overflow-hidden rounded-lg border bg-[#18181D] transition-colors ${
-                img.isPrimary ? 'border-[#E5A93C]' : 'border-[#272730]'
+              className={`flex flex-col overflow-hidden rounded-lg border bg-[#F8F8FA] transition-colors ${
+                img.isPrimary ? 'border-[#EA580C]' : 'border-[#E4E4E7]'
               }`}
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0F0F12]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-white">
                 <SafeImage
                   src={img.src}
                   alt={img.label || `Vehicle photo ${index + 1}`}
@@ -321,11 +321,11 @@ export function AdminImageManager({
                   className="h-full w-full object-cover"
                 />
                 {img.isPrimary ? (
-                  <span className="absolute left-2 top-2 rounded bg-[#E5A93C] px-2 py-0.5 text-[10px] font-bold text-[#0F0F12]">
+                  <span className="absolute left-2 top-2 rounded bg-[#EA580C] px-2 py-0.5 text-[10px] font-bold text-white">
                     Cover
                   </span>
                 ) : null}
-                <span className="absolute right-2 top-2 rounded bg-[#0F0F12]/80 px-1.5 py-0.5 text-[10px] font-medium text-[#E4E4E7] tabular-nums">
+                <span className="absolute right-2 top-2 rounded bg-white/95 px-1.5 py-0.5 text-[10px] font-medium text-[#27272A] tabular-nums">
                   {index + 1}
                 </span>
               </div>
@@ -342,7 +342,7 @@ export function AdminImageManager({
                     value={img.label}
                     placeholder="e.g. Interior Cabin"
                     onChange={(e) => handleLabelChange(img.id, e.target.value)}
-                    className="h-8 w-full rounded border border-[#272730] bg-[#0F0F12] px-2 text-xs text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none"
+                    className="h-8 w-full rounded border border-[#E4E4E7] bg-white px-2 text-xs text-[#111114] placeholder:text-[#63636B] focus:border-[#EA580C] focus:outline-none"
                   />
                 </div>
 
@@ -353,7 +353,7 @@ export function AdminImageManager({
                       disabled={index === 0}
                       onClick={() => handleMove(index, -1)}
                       aria-label={`Move photo ${index + 1} left`}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#272730] bg-[#0F0F12] text-[#A1A1AA] hover:text-[#F4F4F6] disabled:opacity-35"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E4E4E7] bg-white text-[#52525B] hover:text-[#111114] disabled:opacity-35"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -362,7 +362,7 @@ export function AdminImageManager({
                       disabled={index === images.length - 1}
                       onClick={() => handleMove(index, 1)}
                       aria-label={`Move photo ${index + 1} right`}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#272730] bg-[#0F0F12] text-[#A1A1AA] hover:text-[#F4F4F6] disabled:opacity-35"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E4E4E7] bg-white text-[#52525B] hover:text-[#111114] disabled:opacity-35"
                     >
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -370,7 +370,7 @@ export function AdminImageManager({
                       <button
                         type="button"
                         onClick={() => handleSetPrimary(img.id)}
-                        className="inline-flex h-7 items-center gap-1 rounded border border-[#272730] bg-[#0F0F12] px-2 text-[11px] font-medium text-[#D4D4D8] hover:border-[#E5A93C] hover:text-[#E5A93C]"
+                        className="inline-flex h-7 items-center gap-1 rounded border border-[#E4E4E7] bg-white px-2 text-[11px] font-medium text-[#27272A] hover:border-[#EA580C] hover:text-[#C2410C]"
                       >
                         <Star className="h-3 w-3" aria-hidden="true" />
                         <span>Cover</span>
@@ -382,7 +382,7 @@ export function AdminImageManager({
                     type="button"
                     onClick={() => handleRemove(img.id)}
                     aria-label={`Remove photo ${index + 1}`}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded border border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>

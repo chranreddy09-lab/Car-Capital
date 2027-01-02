@@ -29,19 +29,19 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#0F0F12] px-4 text-[#F4F4F6]">
-          <div className="max-w-md rounded-2xl border border-[#272730] bg-[#18181D] p-8 text-center">
-            <h1 className="font-display text-xl font-bold text-[#F4F4F6]">
+        <div className="flex min-h-screen items-center justify-center bg-white px-4 text-[#111114]">
+          <div className="max-w-md rounded-2xl border border-[#E4E4E7] bg-[#F8F8FA] p-8 text-center">
+            <h1 className="font-display text-xl font-bold text-[#111114]">
               Something went wrong
             </h1>
-            <p className="mt-2 text-sm text-[#A1A1AA]">
+            <p className="mt-2 text-sm text-[#52525B]">
               We encountered an unexpected error loading Car Capital. Please reload the page
               to continue.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-6 inline-flex h-11 items-center justify-center rounded-lg bg-[#E5A93C] px-5 text-sm font-semibold text-[#0F0F12] hover:bg-[#F0B94D]"
+              className="mt-6 inline-flex h-11 items-center justify-center rounded-lg bg-[#EA580C] px-5 text-sm font-semibold text-white hover:bg-[#C2410C]"
             >
               Reload Page
             </button>

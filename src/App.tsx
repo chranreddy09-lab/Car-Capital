@@ -85,7 +85,7 @@ function CarCapitalApp() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0F0F12] text-[#F4F4F6]">
+    <div className="min-h-screen bg-white text-[#111114]">
       <Header onOpenAdmin={() => setAdminOpen(true)} />
       <main>
         <HeroSection />

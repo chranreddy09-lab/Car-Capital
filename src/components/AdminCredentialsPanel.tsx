@@ -45,18 +45,18 @@ export function AdminCredentialsPanel() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-[#272730] bg-[#0F0F12] p-5">
+      <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
         <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E5A93C]/30 bg-[#E5A93C]/10 text-[#E5A93C]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#FDBA74] bg-[#FFF7ED] text-[#C2410C]">
             <Lock className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-display text-sm font-semibold text-[#F4F4F6]">
+            <h3 className="font-display text-sm font-semibold text-[#111114]">
               Admin Console Lock
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
+            <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
               Currently unlocked for username{' '}
-              <span className="font-medium text-[#F4F4F6]">{activeUsername}</span>. Signing in with
+              <span className="font-medium text-[#111114]">{activeUsername}</span>. Signing in with
               your email address alone cannot open this panel—only this username and password unlock
               it.
             </p>
@@ -65,21 +65,21 @@ export function AdminCredentialsPanel() {
       </div>
 
       {source === 'env' ? (
-        <div className="rounded-xl border border-[#272730] bg-[#0F0F12] p-5 text-xs leading-relaxed text-[#A1A1AA]">
+        <div className="rounded-xl border border-[#E4E4E7] bg-white p-5 text-xs leading-relaxed text-[#52525B]">
           Your admin username and password are managed through server Secrets (
-          <code className="font-mono text-[#F4F4F6]">ADMIN_USERNAME</code> and{' '}
-          <code className="font-mono text-[#F4F4F6]">ADMIN_PASSWORD</code>). Update them anytime in{' '}
-          <strong className="text-[#F4F4F6]">Settings → Secrets</strong>.
+          <code className="font-mono text-[#111114]">ADMIN_USERNAME</code> and{' '}
+          <code className="font-mono text-[#111114]">ADMIN_PASSWORD</code>). Update them anytime in{' '}
+          <strong className="text-[#111114]">Settings → Secrets</strong>.
         </div>
       ) : (
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="space-y-4 rounded-xl border border-[#272730] bg-[#0F0F12] p-5"
+          className="space-y-4 rounded-xl border border-[#E4E4E7] bg-white p-5"
         >
           <div className="flex items-center gap-2">
-            <KeyRound className="h-4 w-4 text-[#E5A93C]" aria-hidden="true" />
-            <h3 className="font-display text-sm font-semibold text-[#F4F4F6]">
+            <KeyRound className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
+            <h3 className="font-display text-sm font-semibold text-[#111114]">
               Change Admin Username &amp; Password
             </h3>
           </div>
@@ -89,12 +89,12 @@ export function AdminCredentialsPanel() {
               role="status"
               className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${
                 feedback.type === 'success'
-                  ? 'border-[#E5A93C]/40 bg-[#E5A93C]/10 text-[#F4F4F6]'
-                  : 'border-rose-500/40 bg-rose-500/10 text-rose-200'
+                  ? 'border-[#FDBA74] bg-[#FFF7ED] text-[#111114]'
+                  : 'border-rose-200 bg-rose-50 text-rose-700'
               }`}
             >
               {feedback.type === 'success' ? (
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E5A93C]" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#C2410C]" aria-hidden="true" />
               ) : null}
               <span>{feedback.text}</span>
             </div>
@@ -104,7 +104,7 @@ export function AdminCredentialsPanel() {
             <div>
               <label
                 htmlFor="cred-current-password"
-                className="mb-1 block text-xs font-medium text-[#D4D4D8]"
+                className="mb-1 block text-xs font-medium text-[#27272A]"
               >
                 Current Password *
               </label>
@@ -114,14 +114,14 @@ export function AdminCredentialsPanel() {
                 autoComplete="current-password"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                className="h-10 w-full rounded-lg border border-[#272730] bg-[#18181D] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="cred-new-username"
-                className="mb-1 block text-xs font-medium text-[#D4D4D8]"
+                className="mb-1 block text-xs font-medium text-[#27272A]"
               >
                 New Username *
               </label>
@@ -131,14 +131,14 @@ export function AdminCredentialsPanel() {
                 autoComplete="username"
                 value={newUsername}
                 onChange={(e) => setNewUsername(e.target.value)}
-                className="h-10 w-full rounded-lg border border-[#272730] bg-[#18181D] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="cred-new-password"
-                className="mb-1 block text-xs font-medium text-[#D4D4D8]"
+                className="mb-1 block text-xs font-medium text-[#27272A]"
               >
                 New Password *
               </label>
@@ -148,14 +148,14 @@ export function AdminCredentialsPanel() {
                 autoComplete="new-password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="h-10 w-full rounded-lg border border-[#272730] bg-[#18181D] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="cred-confirm-password"
-                className="mb-1 block text-xs font-medium text-[#D4D4D8]"
+                className="mb-1 block text-xs font-medium text-[#27272A]"
               >
                 Confirm New Password *
               </label>
@@ -165,7 +165,7 @@ export function AdminCredentialsPanel() {
                 autoComplete="new-password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="h-10 w-full rounded-lg border border-[#272730] bg-[#18181D] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
               />
             </div>
           </div>
@@ -173,17 +173,17 @@ export function AdminCredentialsPanel() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex h-10 items-center justify-center rounded-lg bg-[#E5A93C] px-4 text-xs font-semibold text-[#0F0F12] transition-colors hover:bg-[#F0B94D] disabled:opacity-60"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-[#EA580C] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#C2410C] disabled:opacity-60"
           >
             {saving ? 'Updating...' : 'Save New Username & Password'}
           </button>
 
-          <p className="text-[11px] leading-relaxed text-[#71717A]">
+          <p className="text-[11px] leading-relaxed text-[#63636B]">
             Passwords are hashed securely on the server and never stored in browser code. For
             permanent cloud hosting, you can also set{' '}
-            <code className="font-mono text-[#A1A1AA]">ADMIN_USERNAME</code> and{' '}
-            <code className="font-mono text-[#A1A1AA]">ADMIN_PASSWORD</code> in{' '}
-            <strong className="text-[#A1A1AA]">Settings → Secrets</strong>.
+            <code className="font-mono text-[#52525B]">ADMIN_USERNAME</code> and{' '}
+            <code className="font-mono text-[#52525B]">ADMIN_PASSWORD</code> in{' '}
+            <strong className="text-[#52525B]">Settings → Secrets</strong>.
           </p>
         </form>
       )}

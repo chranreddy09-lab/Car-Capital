@@ -36,20 +36,20 @@ export function GallerySection() {
     <section
       id="gallery"
       aria-labelledby="gallery-heading"
-      className="border-b border-[#272730] bg-[#131318] py-16 sm:py-24"
+      className="border-b border-[#E4E4E7] bg-[#F6F6F8] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="text-sm font-medium text-[#E5A93C]">Showroom Gallery</p>
+            <p className="text-sm font-medium text-[#C2410C]">Showroom Gallery</p>
             <h2
               id="gallery-heading"
-              className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#F4F4F6] text-balance"
+              className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111114] text-balance"
             >
               Inside the Showroom &amp; Handover Experience
             </h2>
           </div>
-          <p className="max-w-md text-sm text-[#A1A1AA]">
+          <p className="max-w-md text-sm text-[#52525B]">
             Click any photograph to view full size. Visit our Kompally showroom to inspect these
             vehicles in person.
           </p>
@@ -62,9 +62,9 @@ export function GallerySection() {
               type="button"
               onClick={() => setActiveIndex(idx)}
               aria-label={`Open gallery image: ${item.title}`}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[#272730] bg-[#18181D] text-left transition-colors duration-200 hover:border-[#3F3F4A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C]"
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#F8F8FA] text-left transition-colors duration-200 hover:border-[#D4D4D8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
             >
-              <div className="aspect-[4/3] w-full overflow-hidden bg-[#0F0F12]">
+              <div className="aspect-[4/3] w-full overflow-hidden bg-white">
                 <SafeImage
                   src={item.src}
                   alt={item.alt}
@@ -73,10 +73,10 @@ export function GallerySection() {
                 />
               </div>
               <div className="p-4">
-                <h3 className="font-display text-sm font-semibold text-[#F4F4F6]">
+                <h3 className="font-display text-sm font-semibold text-[#111114]">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
+                <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
                   {item.caption}
                 </p>
               </div>
@@ -91,7 +91,7 @@ export function GallerySection() {
           role="dialog"
           aria-modal="true"
           aria-label={`Lightbox preview: ${activeItem.title}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F0F12]/94 p-4 sm:p-8 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 sm:p-8 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveIndex(null);
           }}
@@ -100,13 +100,13 @@ export function GallerySection() {
             type="button"
             onClick={() => setActiveIndex(null)}
             aria-label="Close gallery lightbox"
-            className="absolute right-4 top-4 sm:right-6 sm:top-6 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#272730] bg-[#18181D] text-[#F4F4F6] hover:border-[#3F3F4A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C]"
+            className="absolute right-4 top-4 sm:right-6 sm:top-6 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] text-[#111114] hover:border-[#D4D4D8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
 
           <div className="flex w-full max-w-4xl flex-col items-center">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#272730] bg-[#18181D]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#F8F8FA]">
               <SafeImage
                 src={activeItem.src}
                 alt={activeItem.alt}
@@ -121,7 +121,7 @@ export function GallerySection() {
                   )
                 }
                 aria-label="Previous gallery photo"
-                className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0F0F12]/80 text-[#F4F4F6] hover:bg-[#0F0F12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C]"
+                className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#111114] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -133,7 +133,7 @@ export function GallerySection() {
                   )
                 }
                 aria-label="Next gallery photo"
-                className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0F0F12]/80 text-[#F4F4F6] hover:bg-[#0F0F12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#111114] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -141,14 +141,14 @@ export function GallerySection() {
 
             <div className="mt-4 flex w-full items-baseline justify-between gap-4 text-left">
               <div>
-                <h3 className="font-display text-base sm:text-lg font-semibold text-[#F4F4F6]">
+                <h3 className="font-display text-base sm:text-lg font-semibold text-white">
                   {activeItem.title}
                 </h3>
-                <p className="mt-1 text-xs sm:text-sm text-[#A1A1AA]">
+                <p className="mt-1 text-xs sm:text-sm text-white/80">
                   {activeItem.caption}
                 </p>
               </div>
-              <span className="shrink-0 text-xs text-[#A1A1AA] tabular-nums">
+              <span className="shrink-0 text-xs text-white/75 tabular-nums">
                 {activeIndex + 1} / {SHOWROOM_GALLERY.length}
               </span>
             </div>

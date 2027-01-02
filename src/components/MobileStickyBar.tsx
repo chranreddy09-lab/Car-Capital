@@ -12,14 +12,14 @@ export function MobileStickyBar() {
     <div
       role="region"
       aria-label="Quick contact actions"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#272730] bg-[#0F0F12]/96 backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E4E4E7] bg-white/95 backdrop-blur-md md:hidden"
     >
-      <div className="grid h-14 grid-cols-3 divide-x divide-[#272730]">
+      <div className="grid h-14 grid-cols-3 divide-x divide-[#E4E4E7]">
         <a
           href={BUSINESS_INFO.phoneHref}
-          className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#F4F4F6] active:bg-[#18181D]"
+          className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#111114] active:bg-[#F8F8FA]"
         >
-          <Phone className="h-4 w-4 text-[#E5A93C]" aria-hidden="true" />
+          <Phone className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
           <span>Call</span>
         </a>
 
@@ -27,9 +27,9 @@ export function MobileStickyBar() {
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#F4F4F6] active:bg-[#18181D]"
+          className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#111114] active:bg-[#F8F8FA]"
         >
-          <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+          <MessageCircle className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
           <span>WhatsApp</span>
         </a>
 
@@ -37,9 +37,9 @@ export function MobileStickyBar() {
           href={BUSINESS_INFO.googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#F4F4F6] active:bg-[#18181D]"
+          className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#111114] active:bg-[#F8F8FA]"
         >
-          <Navigation className="h-4 w-4 text-[#E5A93C]" aria-hidden="true" />
+          <Navigation className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
           <span>Directions</span>
         </a>
       </div>

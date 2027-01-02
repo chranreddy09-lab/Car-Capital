@@ -308,19 +308,19 @@ export function AdminConsoleModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-console-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F0F12]/90 p-0 sm:p-6 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-0 sm:p-6 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative flex h-full max-h-[100dvh] w-full max-w-5xl flex-col overflow-hidden bg-[#18181D] sm:h-auto sm:max-h-[90vh] sm:rounded-2xl sm:border sm:border-[#272730]">
+      <div className="relative flex h-full max-h-[100dvh] w-full max-w-5xl flex-col overflow-hidden bg-[#F8F8FA] sm:h-auto sm:max-h-[90vh] sm:rounded-2xl sm:border sm:border-[#E4E4E7]">
         {/* Header */}
-        <div className="flex items-center justify-between gap-4 border-b border-[#272730] px-5 py-4 sm:px-6">
+        <div className="flex items-center justify-between gap-4 border-b border-[#E4E4E7] px-5 py-4 sm:px-6">
           <div className="min-w-0">
-            <p className="text-xs font-medium text-[#E5A93C]">Car Capital · Inventory Admin</p>
+            <p className="text-xs font-medium text-[#C2410C]">Car Capital · Inventory Admin</p>
             <h2
               id="admin-console-title"
-              className="truncate font-display text-lg sm:text-xl font-bold text-[#F4F4F6]"
+              className="truncate font-display text-lg sm:text-xl font-bold text-[#111114]"
             >
               Manage Dealership Inventory
             </h2>
@@ -331,7 +331,7 @@ export function AdminConsoleModal({
               <button
                 type="button"
                 onClick={gate.logoutAdmin}
-                className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-xs font-semibold text-[#D4D4D8] hover:border-[#3F3F4A] hover:text-[#F4F4F6]"
+                className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-3 text-xs font-semibold text-[#27272A] hover:border-[#D4D4D8] hover:text-[#111114]"
               >
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Lock Admin</span>
@@ -342,7 +342,7 @@ export function AdminConsoleModal({
               type="button"
               onClick={onClose}
               aria-label="Close admin console"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#272730] bg-[#0F0F12] text-[#F4F4F6] hover:border-[#3F3F4A]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white text-[#111114] hover:border-[#D4D4D8]"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -352,27 +352,27 @@ export function AdminConsoleModal({
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-6">
           {gate.status === 'loading' ? (
-            <div className="py-16 text-center text-sm text-[#A1A1AA]">
+            <div className="py-16 text-center text-sm text-[#52525B]">
               Checking admin lock status...
             </div>
           ) : gate.status === 'unconfigured' ? (
             /* First-Run One-Time Setup Gate */
             <div className="mx-auto max-w-md py-6 sm:py-8">
               <div className="text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#272730] bg-[#0F0F12] text-[#E5A93C]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-[#C2410C]">
                   <KeyRound className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 font-display text-2xl font-bold text-[#F4F4F6]">
+                <h3 className="mt-4 font-display text-2xl font-bold text-[#111114]">
                   Set Up Admin Login
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+                <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
                   Choose the username and password that will unlock the Admin Console. Once saved,
                   only this username and password can open it.
                 </p>
               </div>
 
               {gateLocalError || gate.gateError ? (
-                <p className="mt-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs leading-relaxed text-rose-300">
+                <p className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs leading-relaxed text-rose-700">
                   {gateLocalError || gate.gateError}
                 </p>
               ) : null}
@@ -381,7 +381,7 @@ export function AdminConsoleModal({
                 <div>
                   <label
                     htmlFor="admin-setup-username"
-                    className="mb-1 block text-xs font-medium text-[#D4D4D8]"
+                    className="mb-1 block text-xs font-medium text-[#27272A]"
                   >
                     Username *
                   </label>
@@ -392,14 +392,14 @@ export function AdminConsoleModal({
                     placeholder="Choose your admin username"
                     value={gateUsername}
                     onChange={(e) => setGateUsername(e.target.value)}
-                    className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                    className="h-11 w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#111114] placeholder:text-[#63636B] focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="admin-setup-password"
-                    className="mb-1 block text-xs font-medium text-[#D4D4D8]"
+                    className="mb-1 block text-xs font-medium text-[#27272A]"
                   >
                     Password *
                   </label>
@@ -410,14 +410,14 @@ export function AdminConsoleModal({
                     placeholder="At least 6 characters"
                     value={gatePassword}
                     onChange={(e) => setGatePassword(e.target.value)}
-                    className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                    className="h-11 w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#111114] placeholder:text-[#63636B] focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="admin-setup-confirm"
-                    className="mb-1 block text-xs font-medium text-[#D4D4D8]"
+                    className="mb-1 block text-xs font-medium text-[#27272A]"
                   >
                     Confirm Password *
                   </label>
@@ -428,24 +428,24 @@ export function AdminConsoleModal({
                     placeholder="Re-enter your password"
                     value={gateConfirmPassword}
                     onChange={(e) => setGateConfirmPassword(e.target.value)}
-                    className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                    className="h-11 w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#111114] placeholder:text-[#63636B] focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={gate.submitting}
-                  className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[#E5A93C] px-6 text-sm font-semibold text-[#0F0F12] transition-colors hover:bg-[#F0B94D] disabled:opacity-60"
+                  className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[#EA580C] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C] disabled:opacity-60"
                 >
                   {gate.submitting ? 'Saving...' : 'Save & Open Admin Console'}
                 </button>
 
-                <p className="text-[11px] leading-relaxed text-[#71717A]">
+                <p className="text-[11px] leading-relaxed text-[#63636B]">
                   Your password is hashed securely on the server—never stored inside the website
                   code. Before sharing publicly, you can also pin{' '}
-                  <code className="font-mono text-[#A1A1AA]">ADMIN_USERNAME</code> and{' '}
-                  <code className="font-mono text-[#A1A1AA]">ADMIN_PASSWORD</code> in{' '}
-                  <strong className="text-[#A1A1AA]">Settings → Secrets</strong>.
+                  <code className="font-mono text-[#52525B]">ADMIN_USERNAME</code> and{' '}
+                  <code className="font-mono text-[#52525B]">ADMIN_PASSWORD</code> in{' '}
+                  <strong className="text-[#52525B]">Settings → Secrets</strong>.
                 </p>
               </form>
             </div>
@@ -453,20 +453,20 @@ export function AdminConsoleModal({
             /* Username & Password Login Gate */
             <div className="mx-auto max-w-md py-6 sm:py-8">
               <div className="text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#272730] bg-[#0F0F12] text-[#E5A93C]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-[#C2410C]">
                   <ShieldCheck className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 font-display text-2xl font-bold text-[#F4F4F6]">
+                <h3 className="mt-4 font-display text-2xl font-bold text-[#111114]">
                   Admin Login
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+                <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
                   Enter your admin username and password to manage Car Capital inventory, images,
                   and listings.
                 </p>
               </div>
 
               {gateLocalError || gate.gateError ? (
-                <p className="mt-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs leading-relaxed text-rose-300">
+                <p className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs leading-relaxed text-rose-700">
                   {gateLocalError || gate.gateError}
                 </p>
               ) : null}
@@ -475,7 +475,7 @@ export function AdminConsoleModal({
                 <div>
                   <label
                     htmlFor="admin-gate-username"
-                    className="mb-1 block text-xs font-medium text-[#D4D4D8]"
+                    className="mb-1 block text-xs font-medium text-[#27272A]"
                   >
                     Username
                   </label>
@@ -486,14 +486,14 @@ export function AdminConsoleModal({
                     placeholder="Enter username"
                     value={gateUsername}
                     onChange={(e) => setGateUsername(e.target.value)}
-                    className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                    className="h-11 w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#111114] placeholder:text-[#63636B] focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="admin-gate-password"
-                    className="mb-1 block text-xs font-medium text-[#D4D4D8]"
+                    className="mb-1 block text-xs font-medium text-[#27272A]"
                   >
                     Password
                   </label>
@@ -504,14 +504,14 @@ export function AdminConsoleModal({
                     placeholder="Enter password"
                     value={gatePassword}
                     onChange={(e) => setGatePassword(e.target.value)}
-                    className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                    className="h-11 w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#111114] placeholder:text-[#63636B] focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={gate.submitting}
-                  className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[#E5A93C] px-6 text-sm font-semibold text-[#0F0F12] transition-colors hover:bg-[#F0B94D] disabled:opacity-60"
+                  className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[#EA580C] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C] disabled:opacity-60"
                 >
                   {gate.submitting ? 'Verifying...' : 'Unlock Admin Console'}
                 </button>
@@ -521,25 +521,25 @@ export function AdminConsoleModal({
             /* Authenticated Admin Workspace */
             <div className="space-y-6">
               {/* Summary Row + Primary Tabs */}
-              <div className="flex flex-col gap-4 border-b border-[#272730] pb-5 sm:flex-row sm:items-end sm:justify-between">
+              <div className="flex flex-col gap-4 border-b border-[#E4E4E7] pb-5 sm:flex-row sm:items-end sm:justify-between">
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm tabular-nums">
                   <div>
-                    <p className="text-xs text-[#A1A1AA]">Live Cars</p>
-                    <p className="font-display text-2xl font-bold text-[#F4F4F6]">
+                    <p className="text-xs text-[#52525B]">Live Cars</p>
+                    <p className="font-display text-2xl font-bold text-[#111114]">
                       {liveVehicles.length}
                     </p>
                   </div>
-                  <div className="h-8 w-px bg-[#272730]" aria-hidden="true" />
+                  <div className="h-8 w-px bg-[#E4E4E7]" aria-hidden="true" />
                   <div>
-                    <p className="text-xs text-[#A1A1AA]">Available</p>
-                    <p className="font-display text-2xl font-bold text-[#E5A93C]">
+                    <p className="text-xs text-[#52525B]">Available</p>
+                    <p className="font-display text-2xl font-bold text-[#C2410C]">
                       {availableCount}
                     </p>
                   </div>
-                  <div className="h-8 w-px bg-[#272730]" aria-hidden="true" />
+                  <div className="h-8 w-px bg-[#E4E4E7]" aria-hidden="true" />
                   <div>
-                    <p className="text-xs text-[#A1A1AA]">Reserved / Sold</p>
-                    <p className="font-display text-2xl font-bold text-[#D4D4D8]">
+                    <p className="text-xs text-[#52525B]">Reserved / Sold</p>
+                    <p className="font-display text-2xl font-bold text-[#27272A]">
                       {soldOrReservedCount}
                     </p>
                   </div>
@@ -552,8 +552,8 @@ export function AdminConsoleModal({
                     aria-pressed={tab === 'list'}
                     className={`h-10 rounded-lg px-3.5 text-sm font-semibold transition-colors ${
                       tab === 'list'
-                        ? 'bg-[#202027] text-[#F4F4F6] border border-[#3F3F4A]'
-                        : 'text-[#A1A1AA] border border-[#272730] hover:text-[#F4F4F6]'
+                        ? 'bg-[#F1F1F4] text-[#111114] border border-[#D4D4D8]'
+                        : 'text-[#52525B] border border-[#E4E4E7] hover:text-[#111114]'
                     }`}
                   >
                     Inventory List
@@ -567,8 +567,8 @@ export function AdminConsoleModal({
                     aria-pressed={tab === 'team'}
                     className={`inline-flex h-10 items-center gap-1.5 rounded-lg px-3.5 text-sm font-semibold transition-colors ${
                       tab === 'team'
-                        ? 'bg-[#202027] text-[#F4F4F6] border border-[#3F3F4A]'
-                        : 'text-[#A1A1AA] border border-[#272730] hover:text-[#F4F4F6]'
+                        ? 'bg-[#F1F1F4] text-[#111114] border border-[#D4D4D8]'
+                        : 'text-[#52525B] border border-[#E4E4E7] hover:text-[#111114]'
                     }`}
                   >
                     <Users className="h-4 w-4" aria-hidden="true" />
@@ -583,8 +583,8 @@ export function AdminConsoleModal({
                     aria-pressed={tab === 'security'}
                     className={`inline-flex h-10 items-center gap-1.5 rounded-lg px-3.5 text-sm font-semibold transition-colors ${
                       tab === 'security'
-                        ? 'bg-[#202027] text-[#F4F4F6] border border-[#3F3F4A]'
-                        : 'text-[#A1A1AA] border border-[#272730] hover:text-[#F4F4F6]'
+                        ? 'bg-[#F1F1F4] text-[#111114] border border-[#D4D4D8]'
+                        : 'text-[#52525B] border border-[#E4E4E7] hover:text-[#111114]'
                     }`}
                   >
                     <KeyRound className="h-4 w-4" aria-hidden="true" />
@@ -593,7 +593,7 @@ export function AdminConsoleModal({
                   <button
                     type="button"
                     onClick={openNewForm}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#E5A93C] px-4 text-sm font-semibold text-[#0F0F12] transition-colors hover:bg-[#F0B94D]"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
                   >
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     <span>Add Car</span>
@@ -606,12 +606,12 @@ export function AdminConsoleModal({
                   role="status"
                   className={`flex items-center gap-2 rounded-lg border px-4 py-3 text-sm ${
                     feedback.type === 'success'
-                      ? 'border-[#E5A93C]/40 bg-[#E5A93C]/10 text-[#F4F4F6]'
-                      : 'border-rose-500/40 bg-rose-500/10 text-rose-200'
+                      ? 'border-[#FDBA74] bg-[#FFF7ED] text-[#111114]'
+                      : 'border-rose-200 bg-rose-50 text-rose-700'
                   }`}
                 >
                   {feedback.type === 'success' ? (
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E5A93C]" aria-hidden="true" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#C2410C]" aria-hidden="true" />
                   ) : null}
                   <span>{feedback.text}</span>
                 </div>
@@ -620,20 +620,20 @@ export function AdminConsoleModal({
               {tab === 'security' ? (
                 <AdminCredentialsPanel />
               ) : !authReady || adminCheckLoading ? (
-                <div className="py-12 text-center text-sm text-[#A1A1AA]">
+                <div className="py-12 text-center text-sm text-[#52525B]">
                   Checking cloud database connection...
                 </div>
               ) : !user || !isAdmin ? (
-                <div className="rounded-xl border border-[#272730] bg-[#0F0F12] p-6">
+                <div className="rounded-xl border border-[#E4E4E7] bg-white p-6">
                   <div className="mx-auto max-w-md">
                     <div className="text-center">
-                      <Database className="mx-auto h-6 w-6 text-[#E5A93C]" aria-hidden="true" />
-                      <h3 className="mt-3 font-display text-lg font-semibold text-[#F4F4F6]">
+                      <Database className="mx-auto h-6 w-6 text-[#C2410C]" aria-hidden="true" />
+                      <h3 className="mt-3 font-display text-lg font-semibold text-[#111114]">
                         Connect Cloud Database to Save Changes
                       </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#52525B]">
                         Admin Console unlocked for{' '}
-                        <span className="font-medium text-[#F4F4F6]">{gate.activeUsername}</span>.
+                        <span className="font-medium text-[#111114]">{gate.activeUsername}</span>.
                         To add, edit, or delete vehicles in the live Firestore database, verify your
                         database permission below.
                       </p>
@@ -641,24 +641,24 @@ export function AdminConsoleModal({
 
                     {user && !isAdmin ? (
                       <div className="mt-5 space-y-4">
-                        <div className="rounded-lg border border-[#272730] bg-[#18181D] p-3.5 text-left">
-                          <p className="text-xs text-[#A1A1AA]">
+                        <div className="rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] p-3.5 text-left">
+                          <p className="text-xs text-[#52525B]">
                             Connected account:{' '}
-                            <span className="font-medium text-[#F4F4F6]">{user.email}</span>
+                            <span className="font-medium text-[#111114]">{user.email}</span>
                           </p>
-                          <p className="mt-1.5 text-[11px] text-[#71717A]">
+                          <p className="mt-1.5 text-[11px] text-[#63636B]">
                             {user.emailVerified
                               ? 'This account is not yet authorized to edit the cloud database.'
                               : 'Verify this email address first before enabling database writes.'}
                           </p>
                           <div className="mt-3 flex items-center justify-between gap-2">
-                            <code className="truncate font-mono text-xs text-[#F4F4F6]">
+                            <code className="truncate font-mono text-xs text-[#111114]">
                               {user.uid}
                             </code>
                             <button
                               type="button"
                               onClick={() => handleCopyUid(user.uid)}
-                              className="inline-flex h-8 shrink-0 items-center gap-1 rounded border border-[#272730] bg-[#0F0F12] px-2.5 text-xs font-medium text-[#D4D4D8] hover:border-[#E5A93C] hover:text-[#E5A93C]"
+                              className="inline-flex h-8 shrink-0 items-center gap-1 rounded border border-[#E4E4E7] bg-white px-2.5 text-xs font-medium text-[#27272A] hover:border-[#EA580C] hover:text-[#C2410C]"
                             >
                               {copiedUid ? (
                                 <>
@@ -677,7 +677,7 @@ export function AdminConsoleModal({
                         <button
                           type="button"
                           onClick={signOutAdmin}
-                          className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-[#272730] bg-[#18181D] px-4 text-xs font-semibold text-[#F4F4F6] hover:border-[#3F3F4A]"
+                          className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-4 text-xs font-semibold text-[#111114] hover:border-[#D4D4D8]"
                         >
                           <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Switch Cloud Account</span>
@@ -686,7 +686,7 @@ export function AdminConsoleModal({
                     ) : (
                       <div className="mt-5">
                         <div
-                          className="grid grid-cols-2 gap-1.5 rounded-lg border border-[#272730] bg-[#18181D] p-1"
+                          className="grid grid-cols-2 gap-1.5 rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] p-1"
                           role="tablist"
                           aria-label="Cloud database sign-in method"
                         >
@@ -700,8 +700,8 @@ export function AdminConsoleModal({
                             }}
                             className={`h-8 rounded-md text-xs font-semibold transition-colors ${
                               authMethod === 'google'
-                                ? 'bg-[#E5A93C] text-[#0F0F12]'
-                                : 'text-[#A1A1AA] hover:text-[#F4F4F6]'
+                                ? 'bg-[#EA580C] text-white'
+                                : 'text-[#52525B] hover:text-[#111114]'
                             }`}
                           >
                             Google Account
@@ -716,8 +716,8 @@ export function AdminConsoleModal({
                             }}
                             className={`h-8 rounded-md text-xs font-semibold transition-colors ${
                               authMethod === 'email'
-                                ? 'bg-[#E5A93C] text-[#0F0F12]'
-                                : 'text-[#A1A1AA] hover:text-[#F4F4F6]'
+                                ? 'bg-[#EA580C] text-white'
+                                : 'text-[#52525B] hover:text-[#111114]'
                             }`}
                           >
                             Email &amp; Password
@@ -725,7 +725,7 @@ export function AdminConsoleModal({
                         </div>
 
                         {authError ? (
-                          <p className="mt-3 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+                          <p className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
                             {authError}
                           </p>
                         ) : null}
@@ -734,7 +734,7 @@ export function AdminConsoleModal({
                           <button
                             type="button"
                             onClick={signInWithGoogle}
-                            className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-lg bg-[#E5A93C] px-5 text-sm font-semibold text-[#0F0F12] hover:bg-[#F0B94D]"
+                            className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-lg bg-[#EA580C] px-5 text-sm font-semibold text-white hover:bg-[#C2410C]"
                           >
                             Connect with Google
                           </button>
@@ -746,7 +746,7 @@ export function AdminConsoleModal({
                               placeholder="Authorized email address"
                               value={emailInput}
                               onChange={(e) => setEmailInput(e.target.value)}
-                              className="h-10 w-full rounded-lg border border-[#272730] bg-[#18181D] px-3 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none"
+                              className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-3 text-sm text-[#111114] placeholder:text-[#63636B] focus:border-[#EA580C] focus:outline-none"
                             />
                             <input
                               type="password"
@@ -754,18 +754,18 @@ export function AdminConsoleModal({
                               placeholder="Database account password"
                               value={passwordInput}
                               onChange={(e) => setPasswordInput(e.target.value)}
-                              className="h-10 w-full rounded-lg border border-[#272730] bg-[#18181D] px-3 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none"
+                              className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-3 text-sm text-[#111114] placeholder:text-[#63636B] focus:border-[#EA580C] focus:outline-none"
                             />
                             <button
                               type="submit"
                               disabled={signingInEmail}
-                              className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#E5A93C] px-5 text-sm font-semibold text-[#0F0F12] hover:bg-[#F0B94D] disabled:opacity-60"
+                              className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#EA580C] px-5 text-sm font-semibold text-white hover:bg-[#C2410C] disabled:opacity-60"
                             >
                               {signingInEmail ? 'Connecting...' : 'Connect Database'}
                             </button>
                           </form>
                         )}
-                        <p className="mt-3 text-center text-[11px] text-[#71717A]">
+                        <p className="mt-3 text-center text-[11px] text-[#63636B]">
                           Cloud writes require owner authorization ({BOOTSTRAPPED_ADMIN_EMAIL} or an
                           admin listed in the Admins tab).
                         </p>
@@ -784,7 +784,7 @@ export function AdminConsoleModal({
                         Search live inventory
                       </label>
                       <Search
-                        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A1A1AA]"
+                        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52525B]"
                         aria-hidden="true"
                       />
                       <input
@@ -793,21 +793,21 @@ export function AdminConsoleModal({
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Search by make, model, year, or status..."
-                        className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] pl-10 pr-4 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                        className="h-11 w-full rounded-lg border border-[#E4E4E7] bg-white pl-10 pr-4 text-sm text-[#111114] placeholder:text-[#63636B] focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                       />
                     </div>
                   ) : null}
 
                   {isUsingSampleFallback ? (
-                    <div className="rounded-xl border border-[#272730] bg-[#0F0F12] p-6 text-center">
+                    <div className="rounded-xl border border-[#E4E4E7] bg-white p-6 text-center">
                       <Database
-                        className="mx-auto h-6 w-6 text-[#E5A93C]"
+                        className="mx-auto h-6 w-6 text-[#C2410C]"
                         aria-hidden="true"
                       />
-                      <h3 className="mt-3 font-display text-lg font-semibold text-[#F4F4F6]">
+                      <h3 className="mt-3 font-display text-lg font-semibold text-[#111114]">
                         Your Cloud Database Is Empty
                       </h3>
-                      <p className="mx-auto mt-1.5 max-w-md text-sm text-[#A1A1AA]">
+                      <p className="mx-auto mt-1.5 max-w-md text-sm text-[#52525B]">
                         Visitors currently see the 3 starter preview cars. Click below to
                         import those 3 sample listings into Firestore so you can edit or
                         delete them, or click <strong>Add Car</strong> to create a fresh
@@ -818,14 +818,14 @@ export function AdminConsoleModal({
                           type="button"
                           disabled={seeding}
                           onClick={handleSeedClick}
-                          className="inline-flex h-10 items-center justify-center rounded-lg border border-[#3F3F4A] bg-[#18181D] px-4 text-sm font-semibold text-[#F4F4F6] hover:border-[#E5A93C] disabled:opacity-50"
+                          className="inline-flex h-10 items-center justify-center rounded-lg border border-[#D4D4D8] bg-[#F8F8FA] px-4 text-sm font-semibold text-[#111114] hover:border-[#EA580C] disabled:opacity-50"
                         >
                           {seeding ? 'Importing...' : 'Load 3 Sample Cars'}
                         </button>
                         <button
                           type="button"
                           onClick={openNewForm}
-                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[#E5A93C] px-4 text-sm font-semibold text-[#0F0F12] hover:bg-[#F0B94D]"
+                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[#EA580C] px-4 text-sm font-semibold text-white hover:bg-[#C2410C]"
                         >
                           <Plus className="h-4 w-4" aria-hidden="true" />
                           <span>Add First Car</span>
@@ -833,11 +833,11 @@ export function AdminConsoleModal({
                       </div>
                     </div>
                   ) : filteredLive.length === 0 ? (
-                    <div className="rounded-xl border border-[#272730] bg-[#0F0F12] p-8 text-center text-sm text-[#A1A1AA]">
+                    <div className="rounded-xl border border-[#E4E4E7] bg-white p-8 text-center text-sm text-[#52525B]">
                       No cars match &ldquo;{searchQuery}&rdquo;.
                     </div>
                   ) : (
-                    <div className="divide-y divide-[#272730] rounded-xl border border-[#272730] bg-[#0F0F12]">
+                    <div className="divide-y divide-[#E4E4E7] rounded-xl border border-[#E4E4E7] bg-white">
                       {filteredLive.map((car) => {
                         const title = getVehicleTitle(car);
                         const isConfirming = pendingDeleteId === car.id;
@@ -849,7 +849,7 @@ export function AdminConsoleModal({
                             className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between"
                           >
                             <div className="flex items-center gap-3.5 min-w-0">
-                              <div className="h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-[#18181D]">
+                              <div className="h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-[#F8F8FA]">
                                 <SafeImage
                                   src={car.images[0]?.src ?? ''}
                                   alt={title}
@@ -858,10 +858,10 @@ export function AdminConsoleModal({
                                 />
                               </div>
                               <div className="min-w-0">
-                                <p className="truncate font-display text-sm sm:text-base font-semibold text-[#F4F4F6]">
+                                <p className="truncate font-display text-sm sm:text-base font-semibold text-[#111114]">
                                   {title}
                                 </p>
-                                <p className="mt-0.5 text-xs text-[#A1A1AA] tabular-nums">
+                                <p className="mt-0.5 text-xs text-[#52525B] tabular-nums">
                                   {formatInr(car.priceInr)} · {car.fuel} · {car.transmission} ·{' '}
                                   {formatKm(car.kmDriven)}
                                 </p>
@@ -879,7 +879,7 @@ export function AdminConsoleModal({
                                 onChange={(e) =>
                                   handleStatusChange(car.id, e.target.value as VehicleStatus)
                                 }
-                                className="h-9 rounded-lg border border-[#272730] bg-[#18181D] px-2.5 text-xs font-medium text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                                className="h-9 rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-2.5 text-xs font-medium text-[#111114] focus:border-[#EA580C] focus:outline-none"
                               >
                                 {STATUS_LIST.map((st) => (
                                   <option key={st} value={st}>
@@ -893,7 +893,7 @@ export function AdminConsoleModal({
                                 disabled={isBusy}
                                 onClick={() => openEditForm(car)}
                                 aria-label={`Edit ${title}`}
-                                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#272730] bg-[#18181D] px-3 text-xs font-medium text-[#D4D4D8] hover:border-[#3F3F4A] hover:text-[#F4F4F6]"
+                                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-3 text-xs font-medium text-[#27272A] hover:border-[#D4D4D8] hover:text-[#111114]"
                               >
                                 <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                                 <span>Edit</span>
@@ -912,7 +912,7 @@ export function AdminConsoleModal({
                                   <button
                                     type="button"
                                     onClick={() => setPendingDeleteId(null)}
-                                    className="inline-flex h-9 items-center rounded-lg border border-[#272730] bg-[#18181D] px-2.5 text-xs text-[#A1A1AA] hover:text-[#F4F4F6]"
+                                    className="inline-flex h-9 items-center rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-2.5 text-xs text-[#52525B] hover:text-[#111114]"
                                   >
                                     Cancel
                                   </button>
@@ -923,7 +923,7 @@ export function AdminConsoleModal({
                                   disabled={isBusy}
                                   onClick={() => setPendingDeleteId(car.id)}
                                   aria-label={`Delete ${title}`}
-                                  className="inline-flex h-9 items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 text-xs font-medium text-rose-300 hover:bg-rose-500/20"
+                                  className="inline-flex h-9 items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 text-xs font-medium text-rose-700 hover:bg-rose-100"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                                   <span>Delete</span>
@@ -940,7 +940,7 @@ export function AdminConsoleModal({
                 /* Add / Edit Vehicle Form */
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-display text-lg font-semibold text-[#F4F4F6]">
+                    <h3 className="font-display text-lg font-semibold text-[#111114]">
                       {editingId ? 'Edit Vehicle Listing' : 'Add New Vehicle'}
                     </h3>
                     <button
@@ -949,7 +949,7 @@ export function AdminConsoleModal({
                         setTab('list');
                         setEditingId(null);
                       }}
-                      className="text-xs font-medium text-[#A1A1AA] hover:text-[#F4F4F6]"
+                      className="text-xs font-medium text-[#52525B] hover:text-[#111114]"
                     >
                       Back to list
                     </button>
@@ -957,7 +957,7 @@ export function AdminConsoleModal({
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <div>
-                      <label htmlFor="admin-year" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-year" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Year *
                       </label>
                       <input
@@ -965,13 +965,13 @@ export function AdminConsoleModal({
                         type="number"
                         value={draft.year}
                         onChange={(e) => updateField('year', e.target.value)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] tabular-nums focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] tabular-nums focus:border-[#EA580C] focus:outline-none"
                       />
-                      {errors.year ? <p className="mt-1 text-xs text-rose-400">{errors.year}</p> : null}
+                      {errors.year ? <p className="mt-1 text-xs text-rose-600">{errors.year}</p> : null}
                     </div>
 
                     <div>
-                      <label htmlFor="admin-make" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-make" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Make *
                       </label>
                       <input
@@ -980,13 +980,13 @@ export function AdminConsoleModal({
                         placeholder="Hyundai"
                         value={draft.make}
                         onChange={(e) => updateField('make', e.target.value)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       />
-                      {errors.make ? <p className="mt-1 text-xs text-rose-400">{errors.make}</p> : null}
+                      {errors.make ? <p className="mt-1 text-xs text-rose-600">{errors.make}</p> : null}
                     </div>
 
                     <div>
-                      <label htmlFor="admin-model" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-model" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Model *
                       </label>
                       <input
@@ -995,13 +995,13 @@ export function AdminConsoleModal({
                         placeholder="Creta"
                         value={draft.model}
                         onChange={(e) => updateField('model', e.target.value)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       />
-                      {errors.model ? <p className="mt-1 text-xs text-rose-400">{errors.model}</p> : null}
+                      {errors.model ? <p className="mt-1 text-xs text-rose-600">{errors.model}</p> : null}
                     </div>
 
                     <div>
-                      <label htmlFor="admin-variant" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-variant" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Variant
                       </label>
                       <input
@@ -1010,15 +1010,15 @@ export function AdminConsoleModal({
                         placeholder="SX (O)"
                         value={draft.variant}
                         onChange={(e) => updateField('variant', e.target.value)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       />
-                      {errors.variant ? <p className="mt-1 text-xs text-rose-400">{errors.variant}</p> : null}
+                      {errors.variant ? <p className="mt-1 text-xs text-rose-600">{errors.variant}</p> : null}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <div>
-                      <label htmlFor="admin-price" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-price" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Price (₹ INR) *
                       </label>
                       <input
@@ -1027,15 +1027,15 @@ export function AdminConsoleModal({
                         placeholder="1485000"
                         value={draft.priceInr}
                         onChange={(e) => updateField('priceInr', e.target.value)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] tabular-nums focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] tabular-nums focus:border-[#EA580C] focus:outline-none"
                       />
                       {errors.priceInr ? (
-                        <p className="mt-1 text-xs text-rose-400">{errors.priceInr}</p>
+                        <p className="mt-1 text-xs text-rose-600">{errors.priceInr}</p>
                       ) : null}
                     </div>
 
                     <div>
-                      <label htmlFor="admin-km" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-km" className="mb-1 block text-xs font-medium text-[#27272A]">
                         KM Driven *
                       </label>
                       <input
@@ -1044,22 +1044,22 @@ export function AdminConsoleModal({
                         placeholder="28000"
                         value={draft.kmDriven}
                         onChange={(e) => updateField('kmDriven', e.target.value)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] tabular-nums focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] tabular-nums focus:border-[#EA580C] focus:outline-none"
                       />
                       {errors.kmDriven ? (
-                        <p className="mt-1 text-xs text-rose-400">{errors.kmDriven}</p>
+                        <p className="mt-1 text-xs text-rose-600">{errors.kmDriven}</p>
                       ) : null}
                     </div>
 
                     <div>
-                      <label htmlFor="admin-fuel" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-fuel" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Fuel *
                       </label>
                       <select
                         id="admin-fuel"
                         value={draft.fuel}
                         onChange={(e) => updateField('fuel', e.target.value as FuelType)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       >
                         {FUEL_LIST.map((f) => (
                           <option key={f} value={f}>{f}</option>
@@ -1068,14 +1068,14 @@ export function AdminConsoleModal({
                     </div>
 
                     <div>
-                      <label htmlFor="admin-tx" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-tx" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Transmission *
                       </label>
                       <select
                         id="admin-tx"
                         value={draft.transmission}
                         onChange={(e) => updateField('transmission', e.target.value as TransmissionType)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       >
                         {TX_LIST.map((t) => (
                           <option key={t} value={t}>{t}</option>
@@ -1086,14 +1086,14 @@ export function AdminConsoleModal({
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <div>
-                      <label htmlFor="admin-body" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-body" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Body Type *
                       </label>
                       <select
                         id="admin-body"
                         value={draft.bodyType}
                         onChange={(e) => updateField('bodyType', e.target.value as BodyType)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       >
                         {BODY_LIST.map((b) => (
                           <option key={b} value={b}>{b}</option>
@@ -1102,7 +1102,7 @@ export function AdminConsoleModal({
                     </div>
 
                     <div>
-                      <label htmlFor="admin-color" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-color" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Color *
                       </label>
                       <input
@@ -1111,13 +1111,13 @@ export function AdminConsoleModal({
                         placeholder="Titan Grey"
                         value={draft.color}
                         onChange={(e) => updateField('color', e.target.value)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       />
-                      {errors.color ? <p className="mt-1 text-xs text-rose-400">{errors.color}</p> : null}
+                      {errors.color ? <p className="mt-1 text-xs text-rose-600">{errors.color}</p> : null}
                     </div>
 
                     <div>
-                      <label htmlFor="admin-owner" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-owner" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Ownership *
                       </label>
                       <input
@@ -1125,20 +1125,20 @@ export function AdminConsoleModal({
                         type="text"
                         value={draft.ownership}
                         onChange={(e) => updateField('ownership', e.target.value)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       />
-                      {errors.ownership ? <p className="mt-1 text-xs text-rose-400">{errors.ownership}</p> : null}
+                      {errors.ownership ? <p className="mt-1 text-xs text-rose-600">{errors.ownership}</p> : null}
                     </div>
 
                     <div>
-                      <label htmlFor="admin-status" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-status" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Status *
                       </label>
                       <select
                         id="admin-status"
                         value={draft.status}
                         onChange={(e) => updateField('status', e.target.value as VehicleStatus)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       >
                         {STATUS_LIST.map((s) => (
                           <option key={s} value={s}>{s}</option>
@@ -1149,7 +1149,7 @@ export function AdminConsoleModal({
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div>
-                      <label htmlFor="admin-reg" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-reg" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Registration *
                       </label>
                       <input
@@ -1157,12 +1157,12 @@ export function AdminConsoleModal({
                         type="text"
                         value={draft.registration}
                         onChange={(e) => updateField('registration', e.target.value)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="admin-insurance" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-insurance" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Insurance *
                       </label>
                       <input
@@ -1170,12 +1170,12 @@ export function AdminConsoleModal({
                         type="text"
                         value={draft.insurance}
                         onChange={(e) => updateField('insurance', e.target.value)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="admin-location" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-location" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Location *
                       </label>
                       <input
@@ -1183,7 +1183,7 @@ export function AdminConsoleModal({
                         type="text"
                         value={draft.location}
                         onChange={(e) => updateField('location', e.target.value)}
-                        className="h-10 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-white px-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1198,7 +1198,7 @@ export function AdminConsoleModal({
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="admin-summary" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-summary" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Short Overview (max 600 chars)
                       </label>
                       <textarea
@@ -1206,15 +1206,15 @@ export function AdminConsoleModal({
                         rows={3}
                         value={draft.summary}
                         onChange={(e) => updateField('summary', e.target.value)}
-                        className="w-full rounded-lg border border-[#272730] bg-[#0F0F12] p-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="w-full rounded-lg border border-[#E4E4E7] bg-white p-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       />
                       {errors.summary ? (
-                        <p className="mt-1 text-xs text-rose-400">{errors.summary}</p>
+                        <p className="mt-1 text-xs text-rose-600">{errors.summary}</p>
                       ) : null}
                     </div>
 
                     <div>
-                      <label htmlFor="admin-highlights" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+                      <label htmlFor="admin-highlights" className="mb-1 block text-xs font-medium text-[#27272A]">
                         Feature Highlights (one per line, max 12)
                       </label>
                       <textarea
@@ -1223,28 +1223,28 @@ export function AdminConsoleModal({
                         placeholder="Sunroof&#10;Rear camera&#10;Cruise control"
                         value={draft.highlightsText}
                         onChange={(e) => updateField('highlightsText', e.target.value)}
-                        className="w-full rounded-lg border border-[#272730] bg-[#0F0F12] p-3 text-sm text-[#F4F4F6] focus:border-[#E5A93C] focus:outline-none"
+                        className="w-full rounded-lg border border-[#E4E4E7] bg-white p-3 text-sm text-[#111114] focus:border-[#EA580C] focus:outline-none"
                       />
                     </div>
                   </div>
 
-                  <label className="inline-flex items-center gap-2 text-sm text-[#D4D4D8]">
+                  <label className="inline-flex items-center gap-2 text-sm text-[#27272A]">
                     <input
                       type="checkbox"
                       checked={draft.featured}
                       onChange={(e) => updateField('featured', e.target.checked)}
-                      className="h-4 w-4 rounded border-[#3F3F4A] bg-[#0F0F12] accent-[#E5A93C]"
+                      className="h-4 w-4 rounded border-[#D4D4D8] bg-white accent-[#EA580C]"
                     />
                     <span>Feature this vehicle first in default inventory order</span>
                   </label>
 
                   {/* Live Car Card Preview */}
-                  <div className="rounded-xl border border-[#272730] bg-[#0F0F12]/70 p-4">
-                    <p className="mb-3 text-xs font-medium text-[#A1A1AA]">
+                  <div className="rounded-xl border border-[#E4E4E7] bg-[#F8F8FA] p-4">
+                    <p className="mb-3 text-xs font-medium text-[#52525B]">
                       Live Public Card Preview
                     </p>
-                    <div className="flex max-w-md items-center gap-4 overflow-hidden rounded-xl border border-[#272730] bg-[#18181D] p-3">
-                      <div className="h-20 w-28 shrink-0 overflow-hidden rounded-lg bg-[#0F0F12]">
+                    <div className="flex max-w-md items-center gap-4 overflow-hidden rounded-xl border border-[#E4E4E7] bg-[#F8F8FA] p-3">
+                      <div className="h-20 w-28 shrink-0 overflow-hidden rounded-lg bg-white">
                         <SafeImage
                           src={getPrimaryImage(draft.images)?.src ?? ''}
                           alt="Live vehicle card preview"
@@ -1253,19 +1253,19 @@ export function AdminConsoleModal({
                         />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[11px] text-[#A1A1AA] tabular-nums">
+                        <p className="text-[11px] text-[#52525B] tabular-nums">
                           {draft.year || 'Year'} · {draft.bodyType} · {draft.ownership || 'Owner'}
                         </p>
-                        <p className="truncate font-display text-sm font-bold text-[#F4F4F6]">
+                        <p className="truncate font-display text-sm font-bold text-[#111114]">
                           {[draft.make, draft.model, draft.variant].filter(Boolean).join(' ') ||
                             'Make Model Variant'}
                         </p>
-                        <p className="mt-0.5 font-display text-base font-bold text-[#E5A93C] tabular-nums">
+                        <p className="mt-0.5 font-display text-base font-bold text-[#C2410C] tabular-nums">
                           {Number(draft.priceInr) > 0
                             ? formatInr(Number(draft.priceInr))
                             : '₹0'}
                         </p>
-                        <p className="text-[11px] text-[#A1A1AA] tabular-nums">
+                        <p className="text-[11px] text-[#52525B] tabular-nums">
                           {draft.fuel} · {draft.transmission} ·{' '}
                           {Number(draft.kmDriven) >= 0 && draft.kmDriven.trim() !== ''
                             ? formatKm(Number(draft.kmDriven))
@@ -1275,11 +1275,11 @@ export function AdminConsoleModal({
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 border-t border-[#272730] pt-4">
+                  <div className="flex flex-wrap items-center gap-3 border-t border-[#E4E4E7] pt-4">
                     <button
                       type="submit"
                       disabled={saving}
-                      className="inline-flex h-11 items-center justify-center rounded-lg bg-[#E5A93C] px-6 text-sm font-semibold text-[#0F0F12] hover:bg-[#F0B94D] disabled:opacity-60"
+                      className="inline-flex h-11 items-center justify-center rounded-lg bg-[#EA580C] px-6 text-sm font-semibold text-white hover:bg-[#C2410C] disabled:opacity-60"
                     >
                       {saving
                         ? 'Saving...'
@@ -1293,7 +1293,7 @@ export function AdminConsoleModal({
                         setTab('list');
                         setEditingId(null);
                       }}
-                      className="inline-flex h-11 items-center justify-center rounded-lg border border-[#272730] bg-[#0F0F12] px-5 text-sm font-semibold text-[#D4D4D8] hover:text-[#F4F4F6]"
+                      className="inline-flex h-11 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white px-5 text-sm font-semibold text-[#27272A] hover:text-[#111114]"
                     >
                       Cancel
                     </button>

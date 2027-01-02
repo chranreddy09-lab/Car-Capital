@@ -3,20 +3,20 @@
 @theme {
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --color-obsidian: #0f0f12;
-  --color-surface: #18181d;
-  --color-surface-elevated: #202027;
-  --color-hairline: #272730;
-  --color-amber-gold: #e5a93c;
-  --color-amber-hover: #f0b94d;
-  --color-ink: #f4f4f6;
-  --color-silver: #a1a1aa;
+  --color-obsidian: #ffffff;
+  --color-surface: #f8f8fa;
+  --color-surface-elevated: #f1f1f4;
+  --color-hairline: #e4e4e7;
+  --color-amber-gold: #ea580c;
+  --color-amber-hover: #c2410c;
+  --color-ink: #111114;
+  --color-silver: #52525b;
 }
 
 @layer base {
   html {
-    background-color: #0f0f12;
-    color: #f4f4f6;
+    background-color: #ffffff;
+    color: #111114;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
@@ -28,9 +28,8 @@
     font-family: var(--font-display);
   }
 
-  /* Optical compensation for light ink on obsidian dark surfaces */
   body {
-    letter-spacing: 0.005em;
+    letter-spacing: -0.005em;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -59,7 +58,7 @@ input[type="range"].emi-slider {
   width: 100%;
   height: 4px;
   border-radius: 9999px;
-  background: #272730;
+  background: #e4e4e7;
   outline: none;
 }
 
@@ -69,8 +68,9 @@ input[type="range"].emi-slider::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #e5a93c;
-  border: 2px solid #0f0f12;
+  background: #ea580c;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
   cursor: pointer;
   transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -83,7 +83,8 @@ input[type="range"].emi-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #e5a93c;
-  border: 2px solid #0f0f12;
+  background: #ea580c;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
   cursor: pointer;
 }

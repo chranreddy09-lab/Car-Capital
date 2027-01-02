@@ -101,45 +101,45 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
     <section
       id="book-test-drive"
       aria-labelledby="enquiry-heading"
-      className="border-b border-[#272730] bg-[#0F0F12] py-16 sm:py-24"
+      className="border-b border-[#E4E4E7] bg-white py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left Context Column */}
           <div className="lg:col-span-5">
-            <p className="text-sm font-medium text-[#E5A93C]">Book a Test Drive</p>
+            <p className="text-sm font-medium text-[#C2410C]">Book a Test Drive</p>
             <h2
               id="enquiry-heading"
-              className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#F4F4F6] text-balance"
+              className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111114] text-balance"
             >
               Schedule a Showroom Visit at Kompally
             </h2>
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#A1A1AA]">
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#52525B]">
               Reserve a convenient slot to inspect the vehicle in person, take a road test,
               review service documents, or ask about trade-in valuation and financing options.
             </p>
 
-            <div className="mt-8 space-y-4 border-t border-[#272730] pt-6 text-sm text-[#D4D4D8]">
+            <div className="mt-8 space-y-4 border-t border-[#E4E4E7] pt-6 text-sm text-[#27272A]">
               <div>
-                <p className="text-xs text-[#A1A1AA]">Prefer a quick call?</p>
+                <p className="text-xs text-[#52525B]">Prefer a quick call?</p>
                 <a
                   href={BUSINESS_INFO.phoneHref}
-                  className="mt-1 inline-flex items-center gap-2 font-display text-lg font-semibold text-[#F4F4F6] tabular-nums hover:text-[#E5A93C] transition-colors"
+                  className="mt-1 inline-flex items-center gap-2 font-display text-lg font-semibold text-[#111114] tabular-nums hover:text-[#C2410C] transition-colors"
                 >
-                  <Phone className="h-4 w-4 text-[#E5A93C]" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-[#C2410C]" aria-hidden="true" />
                   <span>{BUSINESS_INFO.phoneDisplay}</span>
                 </a>
               </div>
               <div>
-                <p className="text-xs text-[#A1A1AA]">Showroom Address</p>
-                <p className="mt-1 text-sm text-[#D4D4D8]">{BUSINESS_INFO.address}</p>
+                <p className="text-xs text-[#52525B]">Showroom Address</p>
+                <p className="mt-1 text-sm text-[#27272A]">{BUSINESS_INFO.address}</p>
               </div>
             </div>
           </div>
 
           {/* Right Form Card */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#272730] bg-[#18181D] p-6 sm:p-8">
+            <div className="rounded-2xl border border-[#E4E4E7] bg-[#F8F8FA] p-6 sm:p-8">
               {submittedValues ? (
                 <div
                   data-testid="enquiry-confirmation"
@@ -148,45 +148,45 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                 >
                   <div className="flex items-start gap-3">
                     <CheckCircle2
-                      className="h-6 w-6 shrink-0 text-[#E5A93C] mt-0.5"
+                      className="h-6 w-6 shrink-0 text-[#C2410C] mt-0.5"
                       aria-hidden="true"
                     />
                     <div>
-                      <h3 className="font-display text-xl font-bold text-[#F4F4F6]">
+                      <h3 className="font-display text-xl font-bold text-[#111114]">
                         Enquiry Ready for {submittedValues.name}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#A1A1AA]">
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#52525B]">
                         Thank you. To reach our Kompally team immediately and confirm your
                         visit slot, send this summary directly on WhatsApp or call us.
                       </p>
                     </div>
                   </div>
 
-                  <dl className="grid grid-cols-1 gap-3 border-y border-[#272730] py-4 text-sm sm:grid-cols-2">
+                  <dl className="grid grid-cols-1 gap-3 border-y border-[#E4E4E7] py-4 text-sm sm:grid-cols-2">
                     <div>
-                      <dt className="text-xs text-[#A1A1AA]">Phone</dt>
-                      <dd className="font-medium text-[#F4F4F6] tabular-nums">
+                      <dt className="text-xs text-[#52525B]">Phone</dt>
+                      <dd className="font-medium text-[#111114] tabular-nums">
                         {submittedValues.phone}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-[#A1A1AA]">Interested Car</dt>
-                      <dd className="font-medium text-[#F4F4F6]">
+                      <dt className="text-xs text-[#52525B]">Interested Car</dt>
+                      <dd className="font-medium text-[#111114]">
                         {submittedValues.vehicleLabel}
                       </dd>
                     </div>
                     {submittedValues.visitDate ? (
                       <div>
-                        <dt className="text-xs text-[#A1A1AA]">Preferred Date</dt>
-                        <dd className="font-medium text-[#F4F4F6] tabular-nums">
+                        <dt className="text-xs text-[#52525B]">Preferred Date</dt>
+                        <dd className="font-medium text-[#111114] tabular-nums">
                           {submittedValues.visitDate}
                         </dd>
                       </div>
                     ) : null}
                     {submittedValues.visitTime ? (
                       <div>
-                        <dt className="text-xs text-[#A1A1AA]">Preferred Time</dt>
-                        <dd className="font-medium text-[#F4F4F6] tabular-nums">
+                        <dt className="text-xs text-[#52525B]">Preferred Time</dt>
+                        <dd className="font-medium text-[#111114] tabular-nums">
                           {submittedValues.visitTime}
                         </dd>
                       </div>
@@ -198,7 +198,7 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                       href={submittedWhatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[#E5A93C] px-5 text-sm font-semibold text-[#0F0F12] transition-colors hover:bg-[#F0B94D]"
+                      className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[#EA580C] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       <span>Send via WhatsApp</span>
@@ -206,7 +206,7 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex h-12 items-center justify-center rounded-lg border border-[#272730] bg-[#0F0F12] px-5 text-sm font-semibold text-[#F4F4F6] transition-colors hover:border-[#3F3F4A]"
+                      className="inline-flex h-12 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white px-5 text-sm font-semibold text-[#111114] transition-colors hover:border-[#D4D4D8]"
                     >
                       New Enquiry
                     </button>
@@ -218,9 +218,9 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                     <div>
                       <label
                         htmlFor="enquiry-name"
-                        className="mb-1.5 block text-sm font-medium text-[#E4E4E7]"
+                        className="mb-1.5 block text-sm font-medium text-[#27272A]"
                       >
-                        Full Name <span className="text-[#E5A93C]">*</span>
+                        Full Name <span className="text-[#C2410C]">*</span>
                       </label>
                       <input
                         id="enquiry-name"
@@ -232,10 +232,10 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                         placeholder="Your full name"
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'enquiry-name-error' : undefined}
-                        className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] transition-colors focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                        className="h-11 w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#111114] placeholder:text-[#63636B] transition-colors focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                       />
                       {errors.name ? (
-                        <p id="enquiry-name-error" className="mt-1.5 text-xs text-rose-400">
+                        <p id="enquiry-name-error" className="mt-1.5 text-xs text-rose-600">
                           {errors.name}
                         </p>
                       ) : null}
@@ -244,9 +244,9 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                     <div>
                       <label
                         htmlFor="enquiry-phone"
-                        className="mb-1.5 block text-sm font-medium text-[#E4E4E7]"
+                        className="mb-1.5 block text-sm font-medium text-[#27272A]"
                       >
-                        Phone Number <span className="text-[#E5A93C]">*</span>
+                        Phone Number <span className="text-[#C2410C]">*</span>
                       </label>
                       <input
                         id="enquiry-phone"
@@ -259,10 +259,10 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                         placeholder="10-digit mobile number"
                         aria-invalid={Boolean(errors.phone)}
                         aria-describedby={errors.phone ? 'enquiry-phone-error' : undefined}
-                        className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] tabular-nums placeholder:text-[#71717A] transition-colors focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                        className="h-11 w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#111114] tabular-nums placeholder:text-[#63636B] transition-colors focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                       />
                       {errors.phone ? (
-                        <p id="enquiry-phone-error" className="mt-1.5 text-xs text-rose-400">
+                        <p id="enquiry-phone-error" className="mt-1.5 text-xs text-rose-600">
                           {errors.phone}
                         </p>
                       ) : null}
@@ -272,9 +272,9 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                   <div>
                     <label
                       htmlFor="enquiry-car"
-                      className="mb-1.5 block text-sm font-medium text-[#E4E4E7]"
+                      className="mb-1.5 block text-sm font-medium text-[#27272A]"
                     >
-                      Interested Car <span className="text-[#E5A93C]">*</span>
+                      Interested Car <span className="text-[#C2410C]">*</span>
                     </label>
                     <select
                       id="enquiry-car"
@@ -282,7 +282,7 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                       value={values.vehicleLabel}
                       onChange={(e) => handleChange('vehicleLabel', e.target.value)}
                       aria-invalid={Boolean(errors.vehicleLabel)}
-                      className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] transition-colors focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                      className="h-11 w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#111114] transition-colors focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                     >
                       {vehicleOptions.map((option) => (
                         <option key={option} value={option}>
@@ -291,7 +291,7 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                       ))}
                     </select>
                     {errors.vehicleLabel ? (
-                      <p className="mt-1.5 text-xs text-rose-400">{errors.vehicleLabel}</p>
+                      <p className="mt-1.5 text-xs text-rose-600">{errors.vehicleLabel}</p>
                     ) : null}
                   </div>
 
@@ -299,7 +299,7 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                     <div>
                       <label
                         htmlFor="enquiry-date"
-                        className="mb-1.5 block text-sm font-medium text-[#E4E4E7]"
+                        className="mb-1.5 block text-sm font-medium text-[#27272A]"
                       >
                         Preferred Visit Date
                       </label>
@@ -309,17 +309,17 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                         value={values.visitDate}
                         onChange={(e) => handleChange('visitDate', e.target.value)}
                         aria-invalid={Boolean(errors.visitDate)}
-                        className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] tabular-nums transition-colors focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C] [color-scheme:dark]"
+                        className="h-11 w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#111114] tabular-nums transition-colors focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C] [color-scheme:dark]"
                       />
                       {errors.visitDate ? (
-                        <p className="mt-1.5 text-xs text-rose-400">{errors.visitDate}</p>
+                        <p className="mt-1.5 text-xs text-rose-600">{errors.visitDate}</p>
                       ) : null}
                     </div>
 
                     <div>
                       <label
                         htmlFor="enquiry-time"
-                        className="mb-1.5 block text-sm font-medium text-[#E4E4E7]"
+                        className="mb-1.5 block text-sm font-medium text-[#27272A]"
                       >
                         Preferred Time Slot
                       </label>
@@ -327,7 +327,7 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                         id="enquiry-time"
                         value={values.visitTime}
                         onChange={(e) => handleChange('visitTime', e.target.value)}
-                        className="h-11 w-full rounded-lg border border-[#272730] bg-[#0F0F12] px-3.5 text-sm text-[#F4F4F6] transition-colors focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                        className="h-11 w-full rounded-lg border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#111114] transition-colors focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                       >
                         <option value="">Any convenient time</option>
                         {TIME_SLOTS.map((slot) => (
@@ -342,7 +342,7 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                   <div>
                     <label
                       htmlFor="enquiry-message"
-                      className="mb-1.5 block text-sm font-medium text-[#E4E4E7]"
+                      className="mb-1.5 block text-sm font-medium text-[#27272A]"
                     >
                       Message (Optional)
                     </label>
@@ -352,14 +352,14 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                       value={values.message}
                       onChange={(e) => handleChange('message', e.target.value)}
                       placeholder="Ask about EMI options, exchange value, or specific inspection details..."
-                      className="w-full rounded-lg border border-[#272730] bg-[#0F0F12] p-3.5 text-sm text-[#F4F4F6] placeholder:text-[#71717A] transition-colors focus:border-[#E5A93C] focus:outline-none focus:ring-1 focus:ring-[#E5A93C]"
+                      className="w-full rounded-lg border border-[#E4E4E7] bg-white p-3.5 text-sm text-[#111114] placeholder:text-[#63636B] transition-colors focus:border-[#EA580C] focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                     />
                   </div>
 
                   <div className="flex flex-col gap-3 pt-1 sm:flex-row">
                     <button
                       type="submit"
-                      className="inline-flex h-12 flex-1 items-center justify-center rounded-lg bg-[#E5A93C] px-6 text-sm font-semibold text-[#0F0F12] whitespace-nowrap transition-colors hover:bg-[#F0B94D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0B94D]"
+                      className="inline-flex h-12 flex-1 items-center justify-center rounded-lg bg-[#EA580C] px-6 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#C2410C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
                     >
                       Prepare Test Drive Enquiry
                     </button>
@@ -367,9 +367,9 @@ export function EnquiryFormSection({ vehicles, selectedVehicleLabel }: EnquiryFo
                     <button
                       type="button"
                       onClick={handleSendWhatsappDirect}
-                      className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#272730] bg-[#0F0F12] px-5 text-sm font-semibold text-[#F4F4F6] whitespace-nowrap transition-colors hover:border-[#25D366]/70 hover:text-[#25D366] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
+                      className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#E4E4E7] bg-white px-5 text-sm font-semibold text-[#111114] whitespace-nowrap transition-colors hover:border-[#25D366]/70 hover:text-[#16A34A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
                     >
-                      <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+                      <MessageCircle className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
                       <span>Send via WhatsApp</span>
                     </button>
                   </div>

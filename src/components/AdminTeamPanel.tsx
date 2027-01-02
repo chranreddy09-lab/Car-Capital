@@ -143,16 +143,16 @@ export function AdminTeamPanel() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-[#272730] bg-[#0F0F12] p-5">
+      <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
         <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E5A93C]/30 bg-[#E5A93C]/10 text-[#E5A93C]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#FDBA74] bg-[#FFF7ED] text-[#C2410C]">
             <ShieldCheck className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-display text-sm font-semibold text-[#F4F4F6]">
+            <h3 className="font-display text-sm font-semibold text-[#111114]">
               Primary Dealership Owner
             </h3>
-            <p className="mt-0.5 text-xs text-[#A1A1AA] break-all">
+            <p className="mt-0.5 text-xs text-[#52525B] break-all">
               {BOOTSTRAPPED_ADMIN_EMAIL} · Always authorized via verified Google Sign-In.
             </p>
           </div>
@@ -162,13 +162,13 @@ export function AdminTeamPanel() {
       <form
         onSubmit={handleGrantAdmin}
         noValidate
-        className="space-y-4 rounded-xl border border-[#272730] bg-[#0F0F12] p-5"
+        className="space-y-4 rounded-xl border border-[#E4E4E7] bg-white p-5"
       >
         <div>
-          <h3 className="font-display text-sm font-semibold text-[#F4F4F6]">
+          <h3 className="font-display text-sm font-semibold text-[#111114]">
             Add Another Staff Admin
           </h3>
-          <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
+          <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
             Ask your staff member to sign in once via Google (or Email &amp; Password if enabled in
             your Firebase Console), then copy their User ID (UID) from the Access Restricted screen
             and enter it below.
@@ -180,12 +180,12 @@ export function AdminTeamPanel() {
             role="status"
             className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${
               feedback.type === 'success'
-                ? 'border-[#E5A93C]/40 bg-[#E5A93C]/10 text-[#F4F4F6]'
-                : 'border-rose-500/40 bg-rose-500/10 text-rose-200'
+                ? 'border-[#FDBA74] bg-[#FFF7ED] text-[#111114]'
+                : 'border-rose-200 bg-rose-50 text-rose-700'
             }`}
           >
             {feedback.type === 'success' ? (
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E5A93C]" aria-hidden="true" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#C2410C]" aria-hidden="true" />
             ) : null}
             <span>{feedback.text}</span>
           </div>
@@ -193,7 +193,7 @@ export function AdminTeamPanel() {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="admin-team-uid" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+            <label htmlFor="admin-team-uid" className="mb-1 block text-xs font-medium text-[#27272A]">
               Staff Firebase UID *
             </label>
             <input
@@ -202,12 +202,12 @@ export function AdminTeamPanel() {
               placeholder="Paste user UID"
               value={uidInput}
               onChange={(e) => setUidInput(e.target.value)}
-              className="h-10 w-full rounded-lg border border-[#272730] bg-[#18181D] px-3 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none"
+              className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-3 text-sm text-[#111114] placeholder:text-[#63636B] focus:border-[#EA580C] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="admin-team-email" className="mb-1 block text-xs font-medium text-[#D4D4D8]">
+            <label htmlFor="admin-team-email" className="mb-1 block text-xs font-medium text-[#27272A]">
               Staff Email Address *
             </label>
             <input
@@ -216,7 +216,7 @@ export function AdminTeamPanel() {
               placeholder="staff@carcapital.in"
               value={emailInput}
               onChange={(e) => setEmailInput(e.target.value)}
-              className="h-10 w-full rounded-lg border border-[#272730] bg-[#18181D] px-3 text-sm text-[#F4F4F6] placeholder:text-[#71717A] focus:border-[#E5A93C] focus:outline-none"
+              className="h-10 w-full rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-3 text-sm text-[#111114] placeholder:text-[#63636B] focus:border-[#EA580C] focus:outline-none"
             />
           </div>
         </div>
@@ -224,28 +224,28 @@ export function AdminTeamPanel() {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#E5A93C] px-4 text-xs font-semibold text-[#0F0F12] transition-colors hover:bg-[#F0B94D] disabled:opacity-60"
+          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#EA580C] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#C2410C] disabled:opacity-60"
         >
           <UserPlus className="h-4 w-4" aria-hidden="true" />
           <span>{saving ? 'Granting Access...' : 'Grant Admin Access'}</span>
         </button>
       </form>
 
-      <div className="rounded-xl border border-[#272730] bg-[#0F0F12]">
-        <div className="border-b border-[#272730] px-5 py-3">
-          <h3 className="font-display text-sm font-semibold text-[#F4F4F6]">
+      <div className="rounded-xl border border-[#E4E4E7] bg-white">
+        <div className="border-b border-[#E4E4E7] px-5 py-3">
+          <h3 className="font-display text-sm font-semibold text-[#111114]">
             Additional Authorized Admins
           </h3>
         </div>
 
         {loading ? (
-          <p className="px-5 py-6 text-xs text-[#A1A1AA]">Loading admin accounts...</p>
+          <p className="px-5 py-6 text-xs text-[#52525B]">Loading admin accounts...</p>
         ) : records.length === 0 ? (
-          <p className="px-5 py-6 text-xs text-[#A1A1AA]">
+          <p className="px-5 py-6 text-xs text-[#52525B]">
             No extra staff admins added yet. Only {BOOTSTRAPPED_ADMIN_EMAIL} currently has access.
           </p>
         ) : (
-          <div className="divide-y divide-[#272730]">
+          <div className="divide-y divide-[#E4E4E7]">
             {records.map((rec) => {
               const confirming = pendingDeleteUid === rec.uid;
               return (
@@ -254,8 +254,8 @@ export function AdminTeamPanel() {
                   className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-[#F4F4F6]">{rec.email}</p>
-                    <p className="mt-0.5 truncate font-mono text-[11px] text-[#71717A]">
+                    <p className="truncate text-sm font-medium text-[#111114]">{rec.email}</p>
+                    <p className="mt-0.5 truncate font-mono text-[11px] text-[#63636B]">
                       UID: {rec.uid}
                     </p>
                   </div>
@@ -272,7 +272,7 @@ export function AdminTeamPanel() {
                       <button
                         type="button"
                         onClick={() => setPendingDeleteUid(null)}
-                        className="inline-flex h-8 items-center rounded-lg border border-[#272730] bg-[#18181D] px-2.5 text-xs text-[#A1A1AA] hover:text-[#F4F4F6]"
+                        className="inline-flex h-8 items-center rounded-lg border border-[#E4E4E7] bg-[#F8F8FA] px-2.5 text-xs text-[#52525B] hover:text-[#111114]"
                       >
                         Cancel
                       </button>
@@ -281,7 +281,7 @@ export function AdminTeamPanel() {
                     <button
                       type="button"
                       onClick={() => setPendingDeleteUid(rec.uid)}
-                      className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 text-xs font-medium text-rose-300 hover:bg-rose-500/20"
+                      className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 text-xs font-medium text-rose-700 hover:bg-rose-100"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Remove</span>

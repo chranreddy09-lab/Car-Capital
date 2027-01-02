@@ -13,7 +13,7 @@ export function HeroSection() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[76svh] lg:min-h-[86vh] max-h-[860px] w-full items-end overflow-hidden border-b border-[#272730] bg-[#0F0F12]"
+      className="relative isolate flex min-h-[76svh] lg:min-h-[86vh] max-h-[860px] w-full items-end overflow-hidden border-b border-[#E4E4E7] bg-[#111114]"
     >
       {/* Full-bleed Background Showroom Photograph */}
       <div className="absolute inset-0 -z-10">
@@ -40,23 +40,23 @@ export function HeroSection() {
       <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-48 sm:px-6 sm:pb-10 sm:pt-56 lg:px-8 lg:pb-9 lg:pt-80">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="mb-1.5 text-xs sm:text-sm font-medium text-[#E5A93C] tracking-wide">
+            <p className="mb-1.5 text-xs sm:text-sm font-semibold text-[#FB923C] tracking-wide drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
               Kompally, Hyderabad
-              <span aria-hidden="true" className="mx-2 text-[#A1A1AA]">
+              <span aria-hidden="true" className="mx-2 text-white/60">
                 ·
               </span>
-              <span className="text-[#E4E4E7]">Pre-Owned Dealership</span>
+              <span className="text-white/95">Pre-Owned Dealership</span>
             </p>
 
             <h1
               id="hero-heading"
-              className="font-display font-bold tracking-tight text-[#F4F4F6] text-balance drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]"
+              className="font-display font-bold tracking-tight text-white text-balance drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]"
               style={{ fontSize: 'clamp(1.85rem, 3.1vw, 2.75rem)', lineHeight: 1.08 }}
             >
               Quality <span className="whitespace-nowrap">Pre-Owned</span> Cars in Kompally, Hyderabad
             </h1>
 
-            <p className="mt-2 max-w-xl text-sm sm:text-base leading-relaxed text-[#E4E4E7] drop-shadow-[0_1px_8px_rgba(0,0,0,0.75)]">
+            <p className="mt-2 max-w-xl text-sm sm:text-base leading-relaxed text-white/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.75)]">
               Multi-point inspected SUVs, MPVs, and family cars backed by transparent pricing,
               straightforward financing support, and complete Telangana RC transfer assistance.
             </p>
@@ -65,7 +65,7 @@ export function HeroSection() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3.5 shrink-0">
             <a
               href="#inventory"
-              className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#E5A93C] px-6 text-sm font-semibold text-[#0F0F12] whitespace-nowrap transition-all duration-150 hover:bg-[#F0B94D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0B94D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F0F12]"
+              className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#EA580C] px-6 text-sm font-semibold text-white whitespace-nowrap shadow-sm transition-all duration-150 hover:bg-[#C2410C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F0F12]"
             >
               <span>Browse Inventory</span>
               <ArrowDownRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -75,33 +75,33 @@ export function HeroSection() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#3F3F4A] bg-[#0F0F12]/78 px-6 text-sm font-semibold text-[#F4F4F6] whitespace-nowrap backdrop-blur-sm transition-colors duration-150 hover:border-[#E5A93C] hover:text-[#E5A93C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A93C]"
+              className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/95 px-6 text-sm font-semibold text-[#111114] whitespace-nowrap backdrop-blur-sm transition-colors duration-150 hover:bg-white hover:text-[#C2410C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
             >
-              <MessageCircle className="h-4 w-4 shrink-0 text-[#25D366]" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 shrink-0 text-[#16A34A]" aria-hidden="true" />
               <span>WhatsApp Us</span>
             </a>
           </div>
         </div>
 
         {/* Quiet inline showroom metadata strip */}
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#3F3F4A]/65 pt-4 text-xs sm:text-sm text-[#D4D4D8]">
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/20 pt-4 text-xs sm:text-sm text-white/85">
           <span>
             Showroom:{' '}
-            <span className="text-[#F4F4F6]">{BUSINESS_INFO.shortAddress}</span>
+            <span className="text-white">{BUSINESS_INFO.shortAddress}</span>
           </span>
-          <span aria-hidden="true" className="hidden sm:inline text-[#71717A]">
+          <span aria-hidden="true" className="hidden sm:inline text-white/40">
             |
           </span>
           <span>
             Direct Line:{' '}
             <a
               href={BUSINESS_INFO.phoneHref}
-              className="font-medium text-[#F4F4F6] tabular-nums hover:text-[#E5A93C] transition-colors"
+              className="font-medium text-white tabular-nums hover:text-[#FB923C] transition-colors"
             >
               {BUSINESS_INFO.phoneDisplay}
             </a>
           </span>
-          <span aria-hidden="true" className="hidden sm:inline text-[#71717A]">
+          <span aria-hidden="true" className="hidden sm:inline text-white/40">
             |
           </span>
           <span>Serving Kompally, Kaziguda, Alwal &amp; Secunderabad</span>
